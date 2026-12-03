@@ -437,6 +437,32 @@ fieldset{border:0;margin:0;padding:0}
 }
 @media (max-width:559px){.porta-topo{flex-wrap:wrap;row-gap:4px}.porta-topo .det{flex-basis:100%;margin-left:54px;text-align:left}}
 .conf{font-size:.88em;font-weight:500;color:var(--ouro-vivo)}
+/* assistente do Mocho (pre-visualizacao, ainda sem respostas) */
+.ia-btn{position:fixed;right:20px;bottom:20px;z-index:45;width:68px;height:68px;border-radius:50%;padding:0;border:2px solid var(--ouro);background:var(--asfalto) center/cover;cursor:pointer;box-shadow:0 0 0 4px rgba(11,10,8,.7);transition:transform .3s var(--ease)}
+.ia-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.ia-btn:hover{transform:scale(1.06)}
+.ia-btn::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--ambar);border:2px solid var(--asfalto)}
+.ia-etq{position:fixed;right:98px;bottom:38px;z-index:45;background:var(--asfalto-2);color:var(--osso);border:1px solid var(--ouro-esc);padding:8px 12px;font-size:14.5px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .4s,transform .4s var(--ease)}
+.ia-etq.ver{opacity:1;transform:none}
+.ia-painel{position:fixed;right:20px;bottom:100px;z-index:46;width:min(380px,calc(100vw - 32px));max-height:min(600px,calc(100svh - 140px));display:flex;flex-direction:column;background:var(--asfalto-2);border:1px solid var(--ouro);color:var(--osso)}
+.ia-painel[hidden]{display:none}
+.ia-cab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--linha)}
+.ia-cab img{width:46px;height:46px;border-radius:50%;border:2px solid var(--ouro);object-fit:cover}
+.ia-cab b{display:block;font:800 22px/1 var(--f-disp);font-stretch:62%;text-transform:uppercase;letter-spacing:.02em}
+.ia-cab small{display:block;font-size:14px;color:var(--osso-2);margin-top:3px}
+.ia-fecha{margin-left:auto;width:44px;height:44px;border:0;background:none;color:var(--osso);font-size:26px;cursor:pointer}
+.ia-corpo{padding:16px;overflow:auto;display:grid;gap:12px}
+.ia-msg{background:var(--carvao);border:1px solid var(--linha);padding:12px 14px;font-size:16px;line-height:1.5;max-width:92%}
+.ia-msg.eu{justify-self:end;background:var(--ouro);color:var(--asfalto);border-color:var(--ouro)}
+.ia-sug{display:flex;flex-wrap:wrap;gap:8px}
+.ia-sug button{font:500 14.5px/1.2 var(--f-txt);color:var(--osso);background:none;border:1px solid var(--ouro-esc);padding:9px 12px;cursor:pointer;min-height:40px}
+.ia-sug button:hover{border-color:var(--ouro);color:var(--ouro-vivo)}
+.ia-nota{font-size:14.5px;color:var(--ouro-vivo);border-left:2px solid var(--ouro);padding-left:10px}
+.ia-pe{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--linha)}
+.ia-pe input{flex:1;min-width:0;background:var(--asfalto);border:1px solid var(--linha);color:var(--osso);font:16px var(--f-txt);padding:0 12px;min-height:46px}
+.ia-pe button{min-height:46px;padding:0 16px;background:var(--ouro);color:var(--asfalto);border:0;font:600 15px var(--f-txt);cursor:pointer}
+.ia-pe button:disabled,.ia-pe input:disabled{opacity:.6;cursor:not-allowed}
+@media (max-width:899px){.ia-btn{bottom:calc(76px + env(safe-area-inset-bottom));width:60px;height:60px}.ia-etq{display:none}.ia-painel{bottom:calc(150px + env(safe-area-inset-bottom));right:16px;max-height:calc(100svh - 270px)}}
 </style>
 </head>
 <body>
@@ -970,6 +996,22 @@ fieldset{border:0;margin:0;padding:0}
   <a href="tel:+351910726740"><svg aria-hidden="true"><use href="#i-tel"/></svg><span lang="pt">Ligar</span><span lang="en">Call</span><span lang="fr">Appeler</span></a>
   <a href="#/contactos"><svg aria-hidden="true"><use href="#i-pin"/></svg><span lang="pt">Lojas</span><span lang="en">Shops</span><span lang="fr">Salons</span></a>
 </nav>
+<button class="ia-btn" id="ia-btn" type="button" aria-expanded="false" aria-controls="ia-painel"><img src="media/mocho-ia.webp" alt="" width="192" height="192" onerror="this.remove()"><span class="sr"><span lang="pt">Falar com o Mocho, o assistente da casa</span><span lang="en">Talk to Mocho, the house assistant</span><span lang="fr">Parler au Mocho, l’assistant de la maison</span></span></button>
+<span class="ia-etq" id="ia-etq" aria-hidden="true"><span lang="pt">Pergunta ao Mocho</span><span lang="en">Ask Mocho</span><span lang="fr">Demande au Mocho</span></span>
+<section class="ia-painel" id="ia-painel" role="dialog" aria-labelledby="ia-tit" hidden>
+  <div class="ia-cab"><img src="media/mocho-ia.webp" alt="" width="46" height="46" onerror="this.remove()"><div><b id="ia-tit">Mocho</b><small><span lang="pt">Assistente da Barber Shop Mocho</span><span lang="en">Barber Shop Mocho assistant</span><span lang="fr">Assistant de la Barber Shop Mocho</span></small></div><button class="ia-fecha" id="ia-fecha" type="button"><span aria-hidden="true">×</span><span class="sr"><span lang="pt">Fechar</span><span lang="en">Close</span><span lang="fr">Fermer</span></span></button></div>
+  <div class="ia-corpo" id="ia-corpo">
+    <p class="ia-msg"><span lang="pt">Olá! Sou o Mocho, o anfitrião da casa. Posso ajudar-te a escolher a loja, ver horários e deixar a marcação pronta.</span><span lang="en">Hi! I’m Mocho, the host of the house. I can help you pick a shop, check opening hours and get your booking ready.</span><span lang="fr">Salut ! Je suis le Mocho, l’hôte de la maison. Je peux t’aider à choisir le salon, voir les horaires et préparer ta réservation.</span></p>
+    <div class="ia-sug" id="ia-sug">
+      <button type="button"><span lang="pt">Qual loja está aberta agora?</span><span lang="en">Which shop is open now?</span><span lang="fr">Quel salon est ouvert ?</span></button>
+      <button type="button"><span lang="pt">Quero marcar um fade</span><span lang="en">I want to book a fade</span><span lang="fr">Je veux réserver un dégradé</span></button>
+      <button type="button"><span lang="pt">Fazem platinado?</span><span lang="en">Do you do platinum?</span><span lang="fr">Vous faites le platine ?</span></button>
+      <button type="button"><span lang="pt">Onde ficam as lojas?</span><span lang="en">Where are the shops?</span><span lang="fr">Où sont les salons ?</span></button>
+    </div>
+  </div>
+  <form class="ia-pe" id="ia-form"><label class="sr" for="ia-in"><span lang="pt">Mensagem</span><span lang="en">Message</span><span lang="fr">Message</span></label><input id="ia-in" type="text" disabled placeholder="Em breve"><button type="submit" disabled><span lang="pt">Enviar</span><span lang="en">Send</span><span lang="fr">Envoyer</span></button></form>
+</section>
+
 
 <script>
 (function(){
@@ -1146,6 +1188,25 @@ fieldset{border:0;margin:0;padding:0}
   addEventListener('scroll',rolar,{passive:true});rolar();
   addEventListener('hashchange',rolar);
   var ano=document.getElementById('ano');if(ano)ano.textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('ia-btn'),p=document.getElementById('ia-painel'),f=document.getElementById('ia-fecha'),c=document.getElementById('ia-corpo'),e=document.getElementById('ia-etq');
+  if(!b)return;
+  function T(o){var l=document.documentElement.getAttribute('data-lang')||'pt';return o[l]||o.pt}
+  function abrir(){p.hidden=false;b.setAttribute('aria-expanded','true');f.focus();e.classList.remove('ver')}
+  function fechar(){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus()}
+  b.addEventListener('click',function(){p.hidden?abrir():fechar()});
+  f.addEventListener('click',fechar);
+  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!p.hidden)fechar()});
+  document.getElementById('ia-form').addEventListener('submit',function(ev){ev.preventDefault()});
+  var dito=false;
+  document.getElementById('ia-sug').addEventListener('click',function(ev){var t=ev.target.closest('button');if(!t)return;
+    var m=document.createElement('p');m.className='ia-msg eu';var sp=t.querySelector('[lang="'+(document.documentElement.getAttribute('data-lang')||'pt')+'"]');m.textContent=(sp||t).textContent;c.appendChild(m);
+    if(!dito){dito=true;var n=document.createElement('p');n.className='ia-nota';n.textContent=T({pt:'Pré-visualização: o assistente do Mocho ainda não responde. Quando estiver ligado, responde a horários, serviços e marcações nas duas lojas, em português, inglês e francês.',en:'Preview: the Mocho assistant does not reply yet. Once connected, it will answer about opening hours, services and bookings at both shops, in Portuguese, English and French.',fr:'Aperçu : l’assistant du Mocho ne répond pas encore. Une fois connecté, il répondra sur les horaires, les services et les réservations des deux salons, en portugais, anglais et français.'});c.appendChild(n)}
+    c.scrollTop=c.scrollHeight});
+  setTimeout(function(){if(p.hidden)e.classList.add('ver');setTimeout(function(){e.classList.remove('ver')},6000)},2500);
 })();
 </script>
 </body>
