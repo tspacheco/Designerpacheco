@@ -221,16 +221,42 @@ ul,ol{padding:0;list-style:none}
 .etiquetas li{font-size:14px;font-weight:600;padding:5px 10px;border:1px solid var(--linha);color:var(--osso)}
 
 /* indice de paragens */
-.indice{position:relative;border-left:2px solid var(--ouro);margin-left:9px}
-.ix{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:22px 0 22px 34px;text-decoration:none;border-bottom:1px solid var(--linha-osso)}
-.ix::before{content:"";position:absolute;left:-11px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2.5px solid var(--ouro);background:var(--asfalto);transition:background-color .3s,transform .3s var(--ease)}
-.ix:hover::before,.ix:focus-visible::before{background:var(--ouro);transform:scale(1.15)}
-.ix-t{font-family:var(--f-disp);font-weight:800;font-stretch:58%;text-transform:uppercase;font-size:clamp(40px,5.4vw,72px);line-height:.9;transition:color .3s,transform .4s var(--ease)}
-.ix:hover .ix-t{color:var(--ouro-vivo);transform:translateX(6px)}
-.ix-d{grid-column:1;color:var(--osso-2);font-size:16px;max-width:38em}
-.ix-foto{grid-column:2;grid-row:1/3;width:clamp(84px,12vw,170px);aspect-ratio:4/3;overflow:hidden;background:var(--carvao)}
-.ix-foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:filter .4s,transform .7s var(--ease)}
-.ix:hover .ix-foto img{filter:none;transform:scale(1.05)}
+/* todas as paragens: linha 3D com carruagens */
+.sec-paragens{background:radial-gradient(120% 70% at 85% 0%,rgba(212,173,87,.13),transparent 60%),linear-gradient(180deg,var(--asfalto),#100d09 60%,var(--asfalto));overflow:hidden}
+.indice{position:relative;margin-left:14px;padding-left:46px;perspective:1400px;counter-reset:paragem;display:grid;gap:18px}
+.indice::before{content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;width:8px;margin-left:-4px;border-radius:4px;background:linear-gradient(90deg,#5a4318 0%,#e9c878 38%,#fff1c9 50%,#d4ad57 62%,#5a4318 100%);opacity:.28}
+.indice::after{content:"";position:absolute;z-index:0;left:0;top:0;width:8px;margin-left:-4px;height:calc(var(--prog,0) * 100%);border-radius:4px;background:linear-gradient(90deg,#6e5420 0%,#ecc97a 38%,#fff6dc 50%,#d4ad57 62%,#6e5420 100%);box-shadow:0 0 18px rgba(236,201,122,.55),0 0 46px rgba(212,173,87,.25)}
+.ix{counter-increment:paragem;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 26px;align-items:center;padding:26px 28px;text-decoration:none;color:var(--osso);
+  background:linear-gradient(135deg,#221d15 0%,#16130e 55%,#100d0a 100%);border:1px solid rgba(212,173,87,.28);
+  z-index:1;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .3s,background .4s}
+.ix:hover{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ix::before{content:"";position:absolute;left:-58px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff3cf 0%,#ecc97a 22%,#b48a36 60%,#4d3912 100%);box-shadow:0 0 0 4px var(--asfalto),0 0 0 6px rgba(212,173,87,.55),0 6px 14px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s}
+.ix::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,236,190,.14),transparent 55%);opacity:0;transition:opacity .4s}
+.ix:hover,.ix:focus-visible{border-color:var(--ouro);background:linear-gradient(135deg,#2a2318 0%,#19150f 55%,#110e0a 100%)}
+.ix:hover::after{opacity:1}
+.ix:hover::before,.ix:focus-visible::before{transform:scale(1.25);box-shadow:0 0 0 4px var(--asfalto),0 0 0 6px var(--ouro),0 0 24px rgba(236,201,122,.8)}
+.ix-n{grid-row:1/3;font:400 clamp(44px,5vw,76px)/.8 var(--f-disp);font-stretch:132%;color:transparent;-webkit-text-stroke:1.5px rgba(212,173,87,.75);letter-spacing:-.04em}
+.ix-n::before{content:counter(paragem,decimal-leading-zero)}
+.ix-t{grid-column:2;font-family:var(--f-disp);font-weight:800;font-stretch:58%;text-transform:uppercase;font-size:clamp(40px,5vw,68px);line-height:.9;
+  background:linear-gradient(180deg,#fff1cc 0%,#ecc97a 45%,#c79f48 70%,#f3d58e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .5s var(--ease)}
+.ix-d{grid-column:2;color:var(--osso);font-size:16.5px;max-width:38em}
+.ix-foto{grid-column:3;grid-row:1/3;width:clamp(96px,13vw,190px);aspect-ratio:4/3;overflow:hidden;background:var(--carvao);border:1px solid rgba(212,173,87,.4);transform:translateZ(60px) rotateY(-6deg);box-shadow:-18px 22px 40px rgba(0,0,0,.55);transition:transform .6s var(--ease)}
+.ix-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ix:hover .ix-foto{transform:translateZ(90px) rotateY(0deg)}
+.ix:hover .ix-foto img{transform:scale(1.06)}
+.ix:hover .ix-t{transform:translateZ(40px) translateX(4px)}
+.js .indice .ix.rv{transform-origin:50% 0;transition:opacity .8s var(--ease),transform .6s var(--ease),border-color .3s,background .4s}
+.js .indice .ix.rv:not(.in){opacity:0;transform:perspective(1400px) rotateX(-58deg) translateY(30px)}
+@media (max-width:759px){
+  .indice{padding-left:30px;margin-left:8px;gap:14px}
+  .ix{grid-template-columns:minmax(0,1fr) auto;padding:20px 18px;gap:6px 14px}
+  .ix::before{left:-41px;width:20px;height:20px;margin-top:-10px}
+  .ix-n{grid-row:auto;grid-column:1;font-size:34px}
+  .ix-t,.ix-d{grid-column:1}
+  .ix-foto{grid-column:2;grid-row:1/4;width:84px;transform:none;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){.ix,.ix-foto,.ix-t{transition:none}.js .indice .ix.rv:not(.in){opacity:1;transform:none}}
 
 /* anfitriao */
 .anf{display:grid;gap:40px;align-items:center}
@@ -462,7 +488,7 @@ fieldset{border:0;margin:0;padding:0}
 .ia-pe input{flex:1;min-width:0;background:var(--asfalto);border:1px solid var(--linha);color:var(--osso);font:16px var(--f-txt);padding:0 12px;min-height:46px}
 .ia-pe button{min-height:46px;padding:0 16px;background:var(--ouro);color:var(--asfalto);border:0;font:600 15px var(--f-txt);cursor:pointer}
 .ia-pe button:disabled,.ia-pe input:disabled{opacity:.6;cursor:not-allowed}
-@media (max-width:899px){.ia-btn{bottom:calc(76px + env(safe-area-inset-bottom));width:60px;height:60px}.ia-etq{display:none}.ia-painel{bottom:calc(150px + env(safe-area-inset-bottom));right:16px;max-height:calc(100svh - 270px)}}
+@media (max-width:899px){.ia-btn{bottom:calc(16px + env(safe-area-inset-bottom));right:16px;width:60px;height:60px}.ia-etq{display:none}.ia-painel{bottom:calc(88px + env(safe-area-inset-bottom));right:16px;max-height:calc(100svh - 210px)}}
 </style>
 </head>
 <body>
@@ -574,18 +600,18 @@ fieldset{border:0;margin:0;padding:0}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="t-paragens">
+  <section class="sec sec-paragens" aria-labelledby="t-paragens">
     <div class="lat">
       <div class="cab lado">
         <h2 class="disp h2 rv" id="t-paragens"><span lang="pt">Todas as <span class="ouro">paragens.</span></span><span lang="en">Every <span class="ouro">stop.</span></span><span lang="fr">Tous les <span class="ouro">arrêts.</span></span></h2>
         <p class="lead rv"><span lang="pt">A casa inteira, página a página. Segue a linha.</span><span lang="en">The whole house, page by page. Follow the line.</span><span lang="fr">Toute la maison, page par page. Suis la ligne.</span></p>
       </div>
       <nav class="indice" aria-label="Paragens">
-        <a class="ix rv" href="#/marcar"><span class="ix-t"><span lang="pt">Marcar</span><span lang="en">Book</span><span lang="fr">Réserver</span></span><span class="ix-d"><span lang="pt">Loja, serviço, dia e hora. A mensagem segue pronta para o WhatsApp.</span><span lang="en">Shop, service, day and time. The message goes to WhatsApp ready to send.</span><span lang="fr">Salon, service, jour et heure. Le message part prêt sur WhatsApp.</span></span><span class="ix-foto"><img src="media/loja1-interior.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
-        <a class="ix rv" href="#/servicos"><span class="ix-t"><span lang="pt">Serviços</span><span lang="en">Services</span><span lang="fr">Services</span></span><span class="ix-d"><span lang="pt">Barbearia, tatuagem e piercing, estética. E o platinado da casa.</span><span lang="en">Barbering, tattoo and piercing, nails. And the house platinum.</span><span lang="fr">Barbier, tatouage et piercing, esthétique. Et la platine maison.</span></span><span class="ix-foto"><img src="media/plat-5.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
-        <a class="ix rv" href="#/trabalhos"><span class="ix-t"><span lang="pt">Trabalhos</span><span lang="en">Our work</span><span lang="fr">Réalisations</span></span><span class="ix-d"><span lang="pt">Fades, freestyle, platinados, barba e miúdos, tudo das nossas cadeiras.</span><span lang="en">Fades, freestyle, platinum, beards and kids, all from our chairs.</span><span lang="fr">Dégradés, freestyle, platine, barbes et enfants, tout de nos fauteuils.</span></span><span class="ix-foto"><img src="media/free-4.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
-        <a class="ix rv" href="#/estetica"><span class="ix-t"><span lang="pt">Estética</span><span lang="en">Nails</span><span lang="fr">Esthétique</span></span><span class="ix-d"><span lang="pt">Unhas de gel, francesa e nail art com a Jéssica Mocho.</span><span lang="en">Gel nails, French and nail art with Jéssica Mocho.</span><span lang="fr">Ongles en gel, french et nail art avec Jéssica Mocho.</span></span><span class="ix-foto"><img src="media/unhas-1.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
-        <a class="ix rv" href="#/contactos"><span class="ix-t"><span lang="pt">Contactos</span><span lang="en">Contact</span><span lang="fr">Contact</span></span><span class="ix-d"><span lang="pt">Moradas, horários, telefones e perguntas frequentes.</span><span lang="en">Addresses, hours, phones and FAQ.</span><span lang="fr">Adresses, horaires, téléphones et questions fréquentes.</span></span><span class="ix-foto"><img src="media/loja1-poste.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
+        <a class="ix rv" href="#/marcar"><span class="ix-n" aria-hidden="true"></span><span class="ix-t"><span lang="pt">Marcar</span><span lang="en">Book</span><span lang="fr">Réserver</span></span><span class="ix-d"><span lang="pt">Loja, serviço, dia e hora. A mensagem segue pronta para o WhatsApp.</span><span lang="en">Shop, service, day and time. The message goes to WhatsApp ready to send.</span><span lang="fr">Salon, service, jour et heure. Le message part prêt sur WhatsApp.</span></span><span class="ix-foto"><img src="media/loja1-interior.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
+        <a class="ix rv" href="#/servicos"><span class="ix-n" aria-hidden="true"></span><span class="ix-t"><span lang="pt">Serviços</span><span lang="en">Services</span><span lang="fr">Services</span></span><span class="ix-d"><span lang="pt">Barbearia, tatuagem e piercing, estética. E o platinado da casa.</span><span lang="en">Barbering, tattoo and piercing, nails. And the house platinum.</span><span lang="fr">Barbier, tatouage et piercing, esthétique. Et la platine maison.</span></span><span class="ix-foto"><img src="media/plat-5.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
+        <a class="ix rv" href="#/trabalhos"><span class="ix-n" aria-hidden="true"></span><span class="ix-t"><span lang="pt">Trabalhos</span><span lang="en">Our work</span><span lang="fr">Réalisations</span></span><span class="ix-d"><span lang="pt">Fades, freestyle, platinados, barba e miúdos, tudo das nossas cadeiras.</span><span lang="en">Fades, freestyle, platinum, beards and kids, all from our chairs.</span><span lang="fr">Dégradés, freestyle, platine, barbes et enfants, tout de nos fauteuils.</span></span><span class="ix-foto"><img src="media/free-4.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
+        <a class="ix rv" href="#/estetica"><span class="ix-n" aria-hidden="true"></span><span class="ix-t"><span lang="pt">Estética</span><span lang="en">Nails</span><span lang="fr">Esthétique</span></span><span class="ix-d"><span lang="pt">Unhas de gel, francesa e nail art com a Jéssica Mocho.</span><span lang="en">Gel nails, French and nail art with Jéssica Mocho.</span><span lang="fr">Ongles en gel, french et nail art avec Jéssica Mocho.</span></span><span class="ix-foto"><img src="media/unhas-1.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
+        <a class="ix rv" href="#/contactos"><span class="ix-n" aria-hidden="true"></span><span class="ix-t"><span lang="pt">Contactos</span><span lang="en">Contact</span><span lang="fr">Contact</span></span><span class="ix-d"><span lang="pt">Moradas, horários, telefones e perguntas frequentes.</span><span lang="en">Addresses, hours, phones and FAQ.</span><span lang="fr">Adresses, horaires, téléphones et questions fréquentes.</span></span><span class="ix-foto"><img src="media/loja1-poste.webp" alt="" loading="lazy" onerror="this.remove()"></span></a>
       </nav>
     </div>
   </section>
@@ -991,11 +1017,7 @@ fieldset{border:0;margin:0;padding:0}
   </div>
 </footer>
 
-<nav class="jos" id="jos" aria-label="Ações rápidas">
-  <a href="#/marcar"><svg aria-hidden="true"><use href="#i-cal"/></svg><span lang="pt">Marcar</span><span lang="en">Book</span><span lang="fr">Réserver</span></a>
-  <a href="tel:+351910726740"><svg aria-hidden="true"><use href="#i-tel"/></svg><span lang="pt">Ligar</span><span lang="en">Call</span><span lang="fr">Appeler</span></a>
-  <a href="#/contactos"><svg aria-hidden="true"><use href="#i-pin"/></svg><span lang="pt">Lojas</span><span lang="en">Shops</span><span lang="fr">Salons</span></a>
-</nav>
+
 <button class="ia-btn" id="ia-btn" type="button" aria-expanded="false" aria-controls="ia-painel"><img src="media/mocho-ia.webp" alt="" width="192" height="192" onerror="this.remove()"><span class="sr"><span lang="pt">Falar com o Mocho, o assistente da casa</span><span lang="en">Talk to Mocho, the house assistant</span><span lang="fr">Parler au Mocho, l’assistant de la maison</span></span></button>
 <span class="ia-etq" id="ia-etq" aria-hidden="true"><span lang="pt">Pergunta ao Mocho</span><span lang="en">Ask Mocho</span><span lang="fr">Demande au Mocho</span></span>
 <section class="ia-painel" id="ia-painel" role="dialog" aria-labelledby="ia-tit" hidden>
@@ -1024,7 +1046,7 @@ fieldset{border:0;margin:0;padding:0}
   botoesL.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===L()));b.addEventListener('click',function(){setLang(b.dataset.l)})});
 
   /* barra, menu */
-  var barra=document.getElementById('barra'),jos=document.getElementById('jos');
+  var barra=document.getElementById('barra');
   var menu=document.getElementById('menu'),ab=document.getElementById('abrir-menu'),fe=document.getElementById('fechar-menu');
   function abrir(){menu.classList.add('aberto');ab.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';fe.focus()}
   function fechar(foco){menu.classList.remove('aberto');ab.setAttribute('aria-expanded','false');document.body.style.overflow='';if(foco!==false)ab.focus()}
@@ -1184,7 +1206,7 @@ fieldset{border:0;margin:0;padding:0}
   addEventListener('hashchange',function(){rota(false)});
   rota(true);
 
-  function rolar(){var y=scrollY;barra.classList.toggle('rolou',y>8);jos.classList.toggle('ver',atual!=='casa'||y>420)}
+  function rolar(){var y=scrollY;barra.classList.toggle('rolou',y>8);if(window.linhaProg)linhaProg()}
   addEventListener('scroll',rolar,{passive:true});rolar();
   addEventListener('hashchange',rolar);
   var ano=document.getElementById('ano');if(ano)ano.textContent=new Date().getFullYear();
@@ -1207,6 +1229,20 @@ fieldset{border:0;margin:0;padding:0}
     if(!dito){dito=true;var n=document.createElement('p');n.className='ia-nota';n.textContent=T({pt:'Pré-visualização: o assistente do Mocho ainda não responde. Quando estiver ligado, responde a horários, serviços e marcações nas duas lojas, em português, inglês e francês.',en:'Preview: the Mocho assistant does not reply yet. Once connected, it will answer about opening hours, services and bookings at both shops, in Portuguese, English and French.',fr:'Aperçu : l’assistant du Mocho ne répond pas encore. Une fois connecté, il répondra sur les horaires, les services et les réservations des deux salons, en portugais, anglais et français.'});c.appendChild(n)}
     c.scrollTop=c.scrollHeight});
   setTimeout(function(){if(p.hidden)e.classList.add('ver');setTimeout(function(){e.classList.remove('ver')},6000)},2500);
+})();
+</script>
+<script>
+(function(){
+  var ind=document.querySelector('.indice');if(!ind)return;
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  window.linhaProg=function(){var r=ind.getBoundingClientRect();if(!r.height)return;var p=(innerHeight*.75-r.top)/r.height;ind.style.setProperty('--prog',Math.max(0,Math.min(1,reduz?1:p)).toFixed(3))};
+  addEventListener('resize',linhaProg);linhaProg();
+  if(reduz||!fino)return;
+  [].forEach.call(ind.querySelectorAll('.ix'),function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*7).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%')});
+    c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
+  });
 })();
 </script>
 </body>
