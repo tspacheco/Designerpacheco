@@ -140,7 +140,7 @@ ul,ol{padding:0;list-style:none}
 .entra{animation:entra .6s var(--ease) both}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .sec{padding-block:clamp(72px,9vw,128px)}
-.sec + .sec{border-top:1px solid var(--linha-osso)}
+.sec + .sec,.fecho + .sec{border-top:1px solid var(--linha-osso)}
 .cab{display:grid;gap:18px 48px;margin-bottom:clamp(36px,5vw,60px)}
 @media (min-width:960px){.cab.lado{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end}}
 .rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -148,21 +148,22 @@ ul,ol{padding:0;list-style:none}
 @media print{.js .rv{opacity:1!important;transform:none!important}.jos,.barra{display:none}}
 
 /* ---------- CASA: heroi ---------- */
-.heroi{padding-top:clamp(20px,3vw,40px)}
+.heroi{padding-top:0;padding-bottom:clamp(40px,6vw,80px)}
+.heroi .heroi-top{margin-top:clamp(40px,5vw,72px)}
 .heroi-top{display:grid;gap:22px 48px;align-items:end}
 @media (min-width:980px){.heroi-top{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
 .heroi h1 .l{display:block}
 .heroi h1 .l2{padding-left:.42em}
 .heroi .lead{margin-bottom:22px}
 .accoes{display:flex;flex-wrap:wrap;gap:12px}
-.filme{position:relative;margin-top:clamp(20px,2.4vw,32px);width:var(--lat);margin-inline:auto;aspect-ratio:2.45/1;background:#000 center/cover no-repeat;overflow:hidden}
+.filme{position:relative;margin-top:0;width:100%;height:min(calc(100svh - 106px),62vw);min-height:420px;margin-inline:auto;background:#000 center/cover no-repeat;overflow:hidden}
 .filme video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s var(--ease)}
 .filme video.pronto{opacity:1}
 .filme::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 42%,rgba(11,10,8,.9) 88%,var(--asfalto) 100%);pointer-events:none}
 .filme-ctl{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--linha-forte);background:rgba(11,10,8,.55);cursor:pointer}
 .filme-ctl svg{width:18px;height:18px;fill:var(--osso)}
 .filme-ctl .play{display:none}.filme-ctl.parado .play{display:block}.filme-ctl.parado .pausa{display:none}
-@media (max-width:759px){.filme{aspect-ratio:4/3;width:100%}}
+@media (max-width:759px){.filme{height:calc(100svh - 140px);min-height:480px;width:100%}}
 /* rota */
 .rota{position:relative;z-index:3;width:calc(var(--lat) - 56px);margin:-160px auto 0;display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:start}
 .estacao{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;text-decoration:none}
@@ -196,7 +197,6 @@ ul,ol{padding:0;list-style:none}
   .rota .estacao .rua{display:none}
   .rota-linha{display:none}
   .estacao.dir{justify-self:start}
-  .heroi .accoes .btn-linha{display:none}
 }
 
 
@@ -505,20 +505,6 @@ fieldset{border:0;margin:0;padding:0}
 <!-- ================= CASA ================= -->
 <div class="pagina" data-pagina="casa">
   <section class="heroi" aria-labelledby="t-casa">
-    <div class="lat heroi-top">
-      <h1 class="disp h1" id="t-casa">
-        <span lang="pt"><span class="l">Duas portas.</span><span class="l l2">Um <span class="ouro">mocho.</span></span></span>
-        <span lang="en"><span class="l">Two doors.</span><span class="l l2">One <span class="ouro">owl.</span></span></span>
-        <span lang="fr"><span class="l">Deux portes.</span><span class="l l2">Un <span class="ouro">hibou.</span></span></span>
-      </h1>
-      <div>
-        <p class="lead"><span lang="pt">Barbearia, tatuagem e estética nas Caldas da Rainha desde 2018. Fades, platinados e régua ao milímetro. Escolhe a loja e marcamos pelo WhatsApp.</span><span lang="en">Barbering, tattoo and nails in Caldas da Rainha since 2018. Fades, platinum and razor-sharp line-ups. Pick a shop and book on WhatsApp.</span><span lang="fr">Barbier, tatouage et esthétique à Caldas da Rainha depuis 2018. Dégradés, platine et contours au millimètre. Choisis le salon et réserve sur WhatsApp.</span></p>
-        <div class="accoes">
-          <a class="btn btn-ouro" href="#/marcar"><svg aria-hidden="true"><use href="#i-wa"/></svg><span lang="pt">Marcar pelo WhatsApp</span><span lang="en">Book on WhatsApp</span><span lang="fr">Réserver sur WhatsApp</span></a>
-          <a class="btn btn-linha" href="#/trabalhos"><span lang="pt">Ver trabalhos</span><span lang="en">See our work</span><span lang="fr">Voir les réalisations</span></a>
-        </div>
-      </div>
-    </div>
     <div class="filme" id="filme-casa" style="background-image:url(media/heroi-casa.webp)">
       <video id="v-casa" muted loop playsinline preload="metadata" poster="media/heroi-casa.webp" data-d="media/heroi-casa.mp4" data-m="media/heroi-casa-m.mp4" data-pm="media/heroi-casa-m.webp" aria-label="Filme da Barber Shop Mocho: máquina, tesoura, fade e barba com toalha quente"></video>
       <button class="filme-ctl" type="button" data-video="v-casa"><span class="sr"><span lang="pt">Pausar ou retomar o vídeo</span><span lang="en">Pause or play the video</span><span lang="fr">Mettre en pause ou relancer la vidéo</span></span><svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
@@ -543,33 +529,18 @@ fieldset{border:0;margin:0;padding:0}
         <a class="seta marcar-aqui" href="#/marcar/2"><span lang="pt">Marcar aqui</span><span lang="en">Book here</span><span lang="fr">Réserver ici</span><svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       </div>
     </div>
-  </section>
-
-  <section class="sec" aria-labelledby="t-portas">
-    <div class="lat">
-      <div class="cab lado">
-        <h2 class="disp h2 rv" id="t-portas"><span lang="pt">Escolhe <span class="ouro">a porta.</span></span><span lang="en">Pick <span class="ouro">your door.</span></span><span lang="fr">Choisis <span class="ouro">ta porte.</span></span></h2>
-        <p class="lead rv"><span lang="pt">Duas barbearias a poucos minutos uma da outra, com o mesmo cuidado. A Loja 2 também faz tatuagem.</span><span lang="en">Two barbershops a few minutes apart, with the same care. Loja 2 also does tattoos.</span><span lang="fr">Deux barbiers à quelques minutes l'un de l'autre, avec le même soin. La Loja 2 fait aussi du tatouage.</span></p>
-      </div>
-      <div class="portas">
-        <a class="porta rv" href="#/loja-1" data-loja="1">
-          <figure><img src="media/loja1-fachada.webp" alt="Fachada da Loja 1 da Barber Shop Mocho, com montra às riscas" loading="lazy" width="1100" height="619" onerror="this.remove()"></figure>
-          <div class="porta-txt">
-            <div class="porta-topo"><svg class="olho" aria-hidden="true"><use href="#olho"/></svg><span class="estacao-nome">Loja 1</span><span class="det">&nbsp;</span></div>
-            <p class="rua">Rua Prof. Manuel José António, 5 · <span lang="pt">seg–sáb 9h–20h30</span><span lang="en">Mon–Sat 9:00–20:30</span><span lang="fr">lun–sam 9h–20h30</span></p>
-            <ul class="etiquetas"><li><span lang="pt">Barbearia</span><span lang="en">Barbershop</span><span lang="fr">Barbier</span></li><li><span lang="pt">Platinados</span><span lang="en">Platinum</span><span lang="fr">Platine</span></li><li>Freestyle</li><li><span lang="pt">Barba</span><span lang="en">Beard</span><span lang="fr">Barbe</span></li></ul>
-            <span class="seta"><span lang="pt">Entrar na Loja 1</span><span lang="en">Enter Loja 1</span><span lang="fr">Entrer à la Loja 1</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
-          </div>
-        </a>
-        <a class="porta rv" href="#/loja-2" data-loja="2">
-          <figure><img src="media/loja2-fachada.webp" alt="Fachada da Barber Shop Mocho II, barbearia e tattoo" loading="lazy" width="1100" height="825" onerror="this.remove()"></figure>
-          <div class="porta-txt">
-            <div class="porta-topo"><svg class="olho" aria-hidden="true"><use href="#olho"/></svg><span class="estacao-nome">Loja 2</span><span class="det">&nbsp;</span></div>
-            <p class="rua">Av. Eng. Luís Paiva e Sousa, 2D · <span lang="pt">seg–sáb 9h–13h · 14h–20h</span><span lang="en">Mon–Sat 9–13 · 14–20</span><span lang="fr">lun–sam 9h–13h · 14h–20h</span></p>
-            <ul class="etiquetas"><li><span lang="pt">Barbearia</span><span lang="en">Barbershop</span><span lang="fr">Barbier</span></li><li><span lang="pt">Tatuagem</span><span lang="en">Tattoo</span><span lang="fr">Tatouage</span></li><li>Piercing <small class="conf">(local a confirmar)</small></li></ul>
-            <span class="seta"><span lang="pt">Entrar na Loja 2</span><span lang="en">Enter Loja 2</span><span lang="fr">Entrer à la Loja 2</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
-          </div>
-        </a>
+    <div class="lat heroi-top">
+      <h1 class="disp h1" id="t-casa">
+        <span lang="pt"><span class="l">Duas portas.</span><span class="l l2">Um <span class="ouro">mocho.</span></span></span>
+        <span lang="en"><span class="l">Two doors.</span><span class="l l2">One <span class="ouro">owl.</span></span></span>
+        <span lang="fr"><span class="l">Deux portes.</span><span class="l l2">Un <span class="ouro">hibou.</span></span></span>
+      </h1>
+      <div>
+        <p class="lead"><span lang="pt">Barbearia, tatuagem e estética nas Caldas da Rainha desde 2018. Fades, platinados e régua ao milímetro. Escolhe a loja e marcamos pelo WhatsApp.</span><span lang="en">Barbering, tattoo and nails in Caldas da Rainha since 2018. Fades, platinum and razor-sharp line-ups. Pick a shop and book on WhatsApp.</span><span lang="fr">Barbier, tatouage et esthétique à Caldas da Rainha depuis 2018. Dégradés, platine et contours au millimètre. Choisis le salon et réserve sur WhatsApp.</span></p>
+        <div class="accoes">
+          <a class="btn btn-ouro" href="#/marcar"><svg aria-hidden="true"><use href="#i-wa"/></svg><span lang="pt">Marcar pelo WhatsApp</span><span lang="en">Book on WhatsApp</span><span lang="fr">Réserver sur WhatsApp</span></a>
+          <a class="btn btn-linha" href="#/trabalhos"><span lang="pt">Ver trabalhos</span><span lang="en">See our work</span><span lang="fr">Voir les réalisations</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -645,6 +616,35 @@ fieldset{border:0;margin:0;padding:0}
       <h2 class="disp" id="t-fecho"><span lang="pt">A cadeira <span class="ouro">está à espera.</span></span><span lang="en">Your chair <span class="ouro">is waiting.</span></span><span lang="fr">Ton fauteuil <span class="ouro">t'attend.</span></span></h2>
       <p class="lead"><span lang="pt">Trinta segundos para marcar. Respondemos pelo WhatsApp.</span><span lang="en">Thirty seconds to book. We reply on WhatsApp.</span><span lang="fr">Trente secondes pour réserver. On répond sur WhatsApp.</span></p>
       <div class="accoes"><a class="btn btn-ouro" href="#/marcar"><svg aria-hidden="true"><use href="#i-wa"/></svg><span lang="pt">Marcar agora</span><span lang="en">Book now</span><span lang="fr">Réserver</span></a><a class="btn btn-linha" href="tel:+351910726740"><svg aria-hidden="true"><use href="#i-tel"/></svg>910 726 740</a></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-portas">
+    <div class="lat">
+      <div class="cab lado">
+        <h2 class="disp h2 rv" id="t-portas"><span lang="pt">Escolhe <span class="ouro">a porta.</span></span><span lang="en">Pick <span class="ouro">your door.</span></span><span lang="fr">Choisis <span class="ouro">ta porte.</span></span></h2>
+        <p class="lead rv"><span lang="pt">Duas barbearias a poucos minutos uma da outra, com o mesmo cuidado. A Loja 2 também faz tatuagem.</span><span lang="en">Two barbershops a few minutes apart, with the same care. Loja 2 also does tattoos.</span><span lang="fr">Deux barbiers à quelques minutes l'un de l'autre, avec le même soin. La Loja 2 fait aussi du tatouage.</span></p>
+      </div>
+      <div class="portas">
+        <a class="porta rv" href="#/loja-1" data-loja="1">
+          <figure><img src="media/loja1-fachada.webp" alt="Fachada da Loja 1 da Barber Shop Mocho, com montra às riscas" loading="lazy" width="1100" height="619" onerror="this.remove()"></figure>
+          <div class="porta-txt">
+            <div class="porta-topo"><svg class="olho" aria-hidden="true"><use href="#olho"/></svg><span class="estacao-nome">Loja 1</span><span class="det">&nbsp;</span></div>
+            <p class="rua">Rua Prof. Manuel José António, 5 · <span lang="pt">seg–sáb 9h–20h30</span><span lang="en">Mon–Sat 9:00–20:30</span><span lang="fr">lun–sam 9h–20h30</span></p>
+            <ul class="etiquetas"><li><span lang="pt">Barbearia</span><span lang="en">Barbershop</span><span lang="fr">Barbier</span></li><li><span lang="pt">Platinados</span><span lang="en">Platinum</span><span lang="fr">Platine</span></li><li>Freestyle</li><li><span lang="pt">Barba</span><span lang="en">Beard</span><span lang="fr">Barbe</span></li></ul>
+            <span class="seta"><span lang="pt">Entrar na Loja 1</span><span lang="en">Enter Loja 1</span><span lang="fr">Entrer à la Loja 1</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </div>
+        </a>
+        <a class="porta rv" href="#/loja-2" data-loja="2">
+          <figure><img src="media/loja2-fachada.webp" alt="Fachada da Barber Shop Mocho II, barbearia e tattoo" loading="lazy" width="1100" height="825" onerror="this.remove()"></figure>
+          <div class="porta-txt">
+            <div class="porta-topo"><svg class="olho" aria-hidden="true"><use href="#olho"/></svg><span class="estacao-nome">Loja 2</span><span class="det">&nbsp;</span></div>
+            <p class="rua">Av. Eng. Luís Paiva e Sousa, 2D · <span lang="pt">seg–sáb 9h–13h · 14h–20h</span><span lang="en">Mon–Sat 9–13 · 14–20</span><span lang="fr">lun–sam 9h–13h · 14h–20h</span></p>
+            <ul class="etiquetas"><li><span lang="pt">Barbearia</span><span lang="en">Barbershop</span><span lang="fr">Barbier</span></li><li><span lang="pt">Tatuagem</span><span lang="en">Tattoo</span><span lang="fr">Tatouage</span></li><li>Piercing <small class="conf">(local a confirmar)</small></li></ul>
+            <span class="seta"><span lang="pt">Entrar na Loja 2</span><span lang="en">Enter Loja 2</span><span lang="fr">Entrer à la Loja 2</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 </div>
@@ -814,7 +814,7 @@ fieldset{border:0;margin:0;padding:0}
         </div>
       </div>
       <div class="retrato">
-        <div class="quadro" style="background-image:url(media/heroi-loja1.webp)"><video id="v-l1" muted loop playsinline preload="none" poster="media/heroi-loja1.webp" data-d="media/heroi-loja1.mp4" aria-label="Corte infantil com freestyle na Loja 1"></video></div>
+        <div class="quadro" style="background-image:url(media/heroi-loja1.webp)"><video id="v-l1" muted loop playsinline preload="none" poster="media/heroi-loja1.webp" data-d="media/heroi-loja1.mp4" aria-label="Fade com barba: o corte do início ao fim"></video></div>
         <svg class="olho" aria-hidden="true"><use href="#olho"/></svg>
         <button class="filme-ctl" type="button" data-video="v-l1"><span class="sr"><span lang="pt">Pausar ou retomar o vídeo</span><span lang="en">Pause or play the video</span><span lang="fr">Pause ou lecture</span></span><svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       </div>
