@@ -453,12 +453,15 @@ footer a{color:#e7d6b6}
   $$('.rv,.papel').forEach(function(e){io.observe(e)});
 
   // vídeo do hero (opcional): só entra se os ficheiros existirem
-  var v=$('#vid'),mobile=matchMedia('(max-width:860px)').matches,src='media/'+(mobile?'hero-m.mp4':'hero.mp4');
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    fetch(src,{method:'HEAD'}).then(function(r){
-      if(!r.ok)return;v.src=src;v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});
+  var v=$('#vid'),mobile=matchMedia('(max-width:860px)').matches,lista=mobile?['media/hero-m.mp4']:['media/hero.mp4','media/hero-m.mp4'];
+  function tenta(i){
+    if(i>=lista.length)return;
+    fetch(lista[i],{method:'HEAD'}).then(function(r){
+      if(!r.ok)return tenta(i+1);
+      v.src=lista[i];v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});
     }).catch(function(){});
   }
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tenta(0);
 
   // brasas (canvas): faíscas a subir
   var c=$('#brasas'),x=c.getContext('2d'),W,Hh,P=[];
