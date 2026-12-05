@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<!--
+  FRANGO DA RIA V2 · Moncarapacho · Pacheco Studios (demo)
+  Assinatura visual: «Papel de embrulho» — secções em papel de talho com manchas de gordura que crescem ao entrar,
+  e o talão do balcão onde o cliente monta o pedido que vai dizer ao telefone.
+  Fontes: Bagel Fat One (display, nova), Figtree (corpo), Red Hat Mono (talão).
+  Media (pasta media/): fotos reais da ficha Google da casa (A CONFIRMAR autorização antes de publicar).
+  Vídeo do hero (opcional, o site funciona sem): media/hero.mp4 (16:9) e media/hero-m.mp4 (9:16), sem som, loop.
+  A CONFIRMAR COM O CLIENTE: horário de terça-feira; telemóvel; preços da carta (não publicados).
+-->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frango da Ria — frango piri-piri na brasa, em Moncarapacho</title>
+<meta name="description" content="Frango da Ria, na N125 em Moncarapacho: frango piri-piri na brasa, costelas, bitoques e batatas fritas. 4,3 estrelas em 1.606 críticas no Google. Liga para 289 798 586.">
+<meta name="theme-color" content="#16100c">
+<link rel="icon" href="media/frango-garfo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Frango da Ria","servesCuisine":["Portuguesa","Frango piri-piri","Churrasco"],
+"telephone":"+351289798586","address":{"@type":"PostalAddress","streetAddress":"N125 51Z","postalCode":"8700-127","addressLocality":"Moncarapacho","addressCountry":"PT"},
+"geo":{"@type":"GeoCoordinates","latitude":37.0583852,"longitude":-7.7662679},
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":"1606"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"23:00"}]}
+</script>
+<style>
+:root{
+  --carvao:#16100c; --carvao-2:#201813; --brasa:#e4491c; --brasa-esc:#a8300f; --ambar:#f2a33a;
+  --papel:#efe2c8; --papel-2:#e3d0ab; --tinta:#2a1d14; --tinta-2:#5a4636; --ria:#6fb0b3; --osso:#f6efe0;
+  --f-display:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Red Hat Mono',ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);font-size:18px;line-height:1.6;color:var(--osso);background:var(--carvao);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* banner demo */
+.demo{background:#000;color:var(--ambar);font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-align:center;padding:9px 12px}
+
+/* topo */
+header.top{position:absolute;inset:34px 0 auto 0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:14px}
+.logo{font:400 26px/1 var(--f-display);text-decoration:none;color:var(--osso);letter-spacing:.01em}
+.logo b{color:var(--brasa);font-weight:400}
+.top nav{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1.5px solid rgba(246,239,224,.5);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--osso);font:600 13px var(--f-mono);padding:8px 13px;cursor:pointer;letter-spacing:.06em}
+.lang button[aria-pressed=true]{background:var(--osso);color:var(--carvao)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--f-body);text-decoration:none;border:0;cursor:pointer;
+  padding:16px 26px;border-radius:99px;background:var(--brasa);color:#fff;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);background:#f0592b}
+.btn.alt{background:transparent;color:var(--osso);box-shadow:inset 0 0 0 2px rgba(246,239,224,.55)}
+.btn.alt:hover{background:rgba(246,239,224,.12)}
+.btn.dark{background:var(--tinta);color:var(--papel)}
+.btn.dark:hover{background:#3a281b}
+.top .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:var(--carvao)}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media img{animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 70%;object-position:50% 45%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.hero-media video{opacity:0;transition:opacity 1.2s}
+.hero-media video.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(22,16,12,.55) 0%,rgba(22,16,12,.2) 32%,rgba(22,16,12,.7) 62%,var(--carvao) 100%),
+  radial-gradient(90% 70% at 15% 90%,rgba(228,73,28,.38),transparent 60%)}
+#brasas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hero .wrap{padding:150px 0 70px}
+.eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.8);font:600 13px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ambar);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(246,239,224,.5);border-radius:99px;padding:7px 14px;letter-spacing:.08em;color:var(--osso)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#888}
+.pill.open i{background:#5ee08a;box-shadow:0 0 0 4px rgba(94,224,138,.25)}
+.pill.closed i{background:var(--brasa)}
+h1{font:400 clamp(54px,10.5vw,148px)/.9 var(--f-display);letter-spacing:-.005em;margin:22px 0 22px;max-width:11ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--brasa);display:block}
+.hero p.lead{font-size:clamp(19px,1.7vw,23px);max-width:34em;color:#ead9bd;margin-bottom:30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;font:600 14px var(--f-mono);letter-spacing:.06em;color:#ead9bd}
+.stats b{font:400 34px/1 var(--f-display);color:var(--osso);margin-right:6px;letter-spacing:0}
+/* entrada coreografada */
+.in{opacity:0;transform:translateY(26px);animation:in .9s var(--ease) forwards;animation-delay:calc(var(--i,0)*110ms + 150ms)}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* papel de embrulho */
+.papel{position:relative;background:var(--papel);color:var(--tinta);overflow:hidden;isolation:isolate}
+.papel::before{content:"";position:absolute;inset:0;z-index:-2;opacity:.5;
+  background-image:repeating-linear-gradient(97deg,rgba(120,80,30,.05) 0 2px,transparent 2px 7px),repeating-linear-gradient(7deg,rgba(255,255,255,.18) 0 1px,transparent 1px 9px)}
+.mancha{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(168,92,20,.34),rgba(168,92,20,.2) 55%,rgba(168,92,20,.06) 80%,transparent);
+  filter:blur(1.5px);transform:scale(0);opacity:0;transition:transform 2.4s var(--ease),opacity 1.6s}
+.papel.vis .mancha{transform:scale(1);opacity:1}
+.papel.vis .mancha:nth-of-type(2){transition-delay:.35s}
+.papel.vis .mancha:nth-of-type(3){transition-delay:.7s}
+section{padding:clamp(70px,10vw,130px) 0}
+.kicker{font:600 13px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brasa-esc);margin-bottom:16px}
+.dark .kicker,.escuro .kicker{color:var(--ambar)}
+h2{font:400 clamp(40px,6.4vw,84px)/.95 var(--f-display);margin-bottom:22px;text-wrap:balance}
+.escuro{background:var(--carvao-2);color:var(--osso)}
+.sub{max-width:36em;font-size:20px;color:var(--tinta-2)}
+.escuro .sub{color:#d8c6a8}
+
+/* brasa */
+.brasa-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:46px}
+.foto{border-radius:6px;overflow:hidden;box-shadow:0 22px 50px -18px rgba(42,29,20,.55);position:relative}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto.tilt{transform:rotate(-1.6deg)}
+.foto.tilt2{transform:rotate(1.4deg)}
+.foto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.pratos{list-style:none;counter-reset:p}
+.pratos li{counter-increment:p;display:grid;grid-template-columns:54px 1fr;gap:6px 16px;padding:20px 0;border-bottom:2px dashed rgba(42,29,20,.28)}
+.pratos li::before{content:counter(p,decimal-leading-zero);font:400 38px/1 var(--f-display);color:var(--brasa);grid-row:span 2}
+.pratos h3{font:700 22px/1.2 var(--f-body)}
+.pratos p{color:var(--tinta-2);font-size:17px}
+
+/* talão */
+.talao-sec .grid{display:grid;grid-template-columns:1fr minmax(300px,420px);gap:clamp(28px,6vw,80px);align-items:start;margin-top:44px}
+.itens{display:grid;gap:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(246,239,224,.07);border:1.5px solid rgba(246,239,224,.18);border-radius:14px;padding:16px 18px}
+.item strong{font-size:19px;display:block;line-height:1.25}
+.item small{color:#cdb99a;font-size:15px}
+.qtd{display:flex;align-items:center;gap:6px;flex:none}
+.qtd button{width:44px;height:44px;border-radius:50%;border:0;background:var(--osso);color:var(--carvao);font:700 24px/1 var(--f-body);cursor:pointer;transition:transform .15s}
+.qtd button:active{transform:scale(.88)}
+.qtd output{min-width:30px;text-align:center;font:600 20px var(--f-mono)}
+.talao{position:sticky;top:24px;background:#faf4e4;color:#231a12;font-family:var(--f-mono);font-size:15px;padding:26px 24px 34px;border-radius:4px 4px 0 0;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(1.2deg);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;padding-bottom:40px}
+.talao h3{font:400 26px/1 var(--f-display);text-align:center;margin-bottom:4px}
+.talao .meta{text-align:center;font-size:13px;color:#6b5a48;letter-spacing:.08em;border-bottom:2px dashed #b9a98f;padding-bottom:14px;margin-bottom:14px}
+.talao ul{list-style:none;min-height:96px}
+.talao li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;animation:in .4s var(--ease)}
+.talao .vazio{color:#8a7863}
+.talao .tot{border-top:2px dashed #b9a98f;margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;font-weight:600}
+.talao .frase{margin:16px 0;padding:12px;background:#efe3c9;border-radius:6px;font-size:14px;line-height:1.5;min-height:60px}
+.talao .botoes{display:grid;gap:10px}
+.talao .btn{justify-content:center;font-size:16px;padding:15px 18px}
+.talao small{display:block;text-align:center;color:#6b5a48;margin-top:12px;font-size:12.5px;line-height:1.4}
+
+/* prova */
+.prova .grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,90px);align-items:center;margin-top:36px}
+.nota{font:400 clamp(110px,18vw,220px)/.8 var(--f-display);color:var(--brasa)}
+.nota small{display:block;white-space:nowrap;font:600 13px/1.5 var(--f-mono);color:var(--tinta-2);letter-spacing:.1em;margin-top:18px}
+blockquote{font:600 clamp(21px,2.3vw,28px)/1.35 var(--f-body);padding:20px 0 20px 26px;border-left:6px solid var(--brasa);margin-bottom:22px}
+blockquote cite{display:block;font:500 14px var(--f-mono);font-style:normal;color:var(--tinta-2);margin-top:10px;letter-spacing:.04em}
+
+/* casa */
+.casa .gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,17vw,230px);gap:14px;margin-top:44px}
+.gal .foto{box-shadow:none;border-radius:4px}
+.gal .foto img{transition:transform 1.2s var(--ease)}
+.gal .foto:hover img{transform:scale(1.06)}
+.g-a{grid-column:span 3;grid-row:span 2}.g-b{grid-column:span 3}.g-c{grid-column:span 2}.g-d{grid-column:span 1}
+.g-e{grid-column:span 2;grid-row:span 2}.g-f{grid-column:span 2;grid-row:span 2}.g-g{grid-column:span 2}
+.gal figcaption{position:absolute;left:0;bottom:0;padding:26px 14px 10px;width:100%;font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+
+/* visita */
+.visita .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,70px);margin-top:40px}
+dl.dados{display:grid;gap:22px}
+dl.dados dt{font:600 12px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brasa-esc);margin-bottom:6px}
+dl.dados dd{font-size:21px;line-height:1.4}
+dl.dados dd a{font:400 clamp(32px,4vw,44px)/1.05 var(--f-display);text-decoration:none;color:var(--tinta)}
+dl.dados dd a:hover{color:var(--brasa)}
+table.h{width:100%;border-collapse:collapse;font-size:18px}
+table.h td{padding:9px 0;border-bottom:2px dashed rgba(42,29,20,.25)}
+table.h td:last-child{text-align:right;font-family:var(--f-mono);font-size:16px}
+table.h tr.hoje td{font-weight:700;color:var(--brasa-esc)}
+.seal{display:inline-block;background:var(--ambar);color:var(--tinta);font:700 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.mapa{border-radius:8px;overflow:hidden;min-height:420px;box-shadow:0 20px 44px -18px rgba(42,29,20,.5)}
+.mapa iframe{width:100%;height:100%;min-height:420px;border:0;filter:sepia(.35) saturate(.9)}
+.visita .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+footer{background:#0d0907;color:#b8a78c;padding:42px 0 54px;font-size:15px}
+footer .wrap{display:flex;gap:18px 40px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{color:#e7d6b6}
+
+/* revelar */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .brasa-grid,.talao-sec .grid,.visita .grid,.prova .grid{grid-template-columns:1fr}
+  .talao{position:relative;top:0}
+  .casa .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}
+  .gal .foto{grid-column:span 1!important;grid-row:span 1!important}.gal .g-a{grid-column:span 2!important}
+  .top .btn span.t{display:none}
+  .hero .wrap{padding:130px 0 54px}
+  .nota{font-size:34vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .in,.rv{opacity:1;transform:none}.mancha{transform:scale(1);opacity:1}
+  #brasas{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">APRESENTAÇÃO PACHECO STUDIOS · DEMO PARA O FRANGO DA RIA</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Frango da Ria">Frango da <b>Ria</b></a>
+    <nav aria-label="Principal">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="pt" aria-pressed="true">PT</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="tel:+351289798586"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="t" data-pt="Ligar" data-en="Call">Ligar</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img src="media/frango-prato.webp" alt="" fetchpriority="high">
+    <video id="vid" muted loop playsinline preload="metadata" poster="media/frango-prato.webp"></video>
+  </div>
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow in" style="--i:0"><span data-pt="Moncarapacho · N125" data-en="Moncarapacho · N125">Moncarapacho · N125</span><span class="pill" id="estado"><i></i><span id="estadoTxt">…</span></span></div>
+    <h1 class="in" style="--i:1"><span data-pt="Frango" data-en="Chicken">Frango</span> <em data-pt="na brasa." data-en="on the coals.">na brasa.</em></h1>
+    <p class="lead in" style="--i:2" data-pt="Piri-piri, costelas e batatas fritas na hora, na estrada entre Moncarapacho e a Fuseta. Chega com fome, sai com o saco quente." data-en="Piri-piri chicken, ribs and fresh-cut fries, on the road between Moncarapacho and Fuseta. Come hungry, leave with a hot bag.">Piri-piri, costelas e batatas fritas na hora, na estrada entre Moncarapacho e a Fuseta. Chega com fome, sai com o saco quente.</p>
+    <div class="cta in" style="--i:3">
+      <a class="btn" href="tel:+351289798586" data-pt="Ligar 289 798 586" data-en="Call 289 798 586">Ligar 289 798 586</a>
+      <a class="btn alt" href="#talao" data-pt="Montar o pedido" data-en="Build your order">Montar o pedido</a>
+    </div>
+    <div class="stats in" style="--i:4"><span><b>4,3</b><span data-pt="no Google" data-en="on Google">no Google</span></span><span><b>1.606</b><span data-pt="críticas" data-en="reviews">críticas</span></span></div>
+  </div>
+</div>
+
+<!-- A BRASA -->
+<section class="papel" id="brasa">
+  <span class="mancha" style="width:420px;height:420px;left:-120px;top:-100px"></span>
+  <span class="mancha" style="width:300px;height:300px;right:6%;top:30%"></span>
+  <span class="mancha" style="width:360px;height:360px;right:-80px;bottom:-120px"></span>
+  <div class="wrap">
+    <p class="kicker rv" data-pt="O que sai da brasa" data-en="What comes off the coals">O que sai da brasa</p>
+    <h2 class="rv" data-pt="Come-se com as mãos e limpa-se ao papel." data-en="Eat with your hands, wipe on the paper.">Come-se com as mãos e limpa-se ao papel.</h2>
+    <div class="brasa-grid">
+      <figure class="foto tilt rv" style="aspect-ratio:4/3"><img src="media/frango-prato.webp" alt="Frango assado piri-piri numa travessa, com batatas fritas ao fundo" loading="lazy"></figure>
+      <ol class="pratos rv">
+        <li><h3 data-pt="Frango piri-piri" data-en="Piri-piri chicken">Frango piri-piri</h3><p data-pt="Assado na brasa, regado com o molho da casa. Meio ou inteiro." data-en="Coal-roasted, glazed with the house sauce. Half or whole.">Assado na brasa, regado com o molho da casa. Meio ou inteiro.</p></li>
+        <li><h3 data-pt="Costelas" data-en="Ribs">Costelas</h3><p data-pt="Entrecosto na brasa, para partilhar. Não é congelado, dizem os clientes." data-en="Coal-grilled pork ribs, made for sharing. Not frozen, customers say.">Entrecosto na brasa, para partilhar. Não é congelado, dizem os clientes.</p></li>
+        <li><h3 data-pt="Bitoque e bife de cogumelos" data-en="Bitoque and mushroom steak">Bitoque e bife de cogumelos</h3><p data-pt="Para quem hoje não quer frango." data-en="For whoever doesn't want chicken today.">Para quem hoje não quer frango.</p></li>
+        <li><h3 data-pt="Batatas fritas" data-en="Fries">Batatas fritas</h3><p data-pt="É o que mais se lê nas críticas, a seguir ao frango." data-en="The thing reviews mention most, right after the chicken.">É o que mais se lê nas críticas, a seguir ao frango.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- TALÃO -->
+<section class="escuro talao-sec" id="talao">
+  <div class="wrap">
+    <p class="kicker rv" data-pt="O talão" data-en="The ticket">O talão</p>
+    <h2 class="rv" data-pt="Monta o pedido. Diz-o ao telefone." data-en="Build your order. Say it on the phone.">Monta o pedido. Diz-o ao telefone.</h2>
+    <p class="sub rv" data-pt="Escolhe o que queres levar e o talão escreve a frase certa. Liga, lê, e está feito." data-en="Pick what you want to take away and the ticket writes the right sentence. Call, read it out, done.">Escolhe o que queres levar e o talão escreve a frase certa. Liga, lê, e está feito.</p>
+    <div class="grid">
+      <div class="itens" id="itens"></div>
+      <aside class="talao rv" aria-live="polite">
+        <h3>Frango da Ria</h3>
+        <div class="meta">N125 · MONCARAPACHO · <span id="tdata"></span></div>
+        <ul id="tl"></ul>
+        <div class="tot"><span data-pt="DOSES" data-en="PORTIONS">DOSES</span><span id="tn">0</span></div>
+        <p class="frase" id="frase"></p>
+        <div class="botoes">
+          <a class="btn dark" href="tel:+351289798586" data-pt="Ligar e dizer isto" data-en="Call and say this">Ligar e dizer isto</a>
+          <button type="button" class="btn alt" id="copiar" style="color:#231a12;box-shadow:inset 0 0 0 2px #231a12" data-pt="Copiar frase" data-en="Copy sentence">Copiar frase</button>
+        </div>
+        <small data-pt="Preços e disponibilidade confirmam-se ao telefone." data-en="Prices and availability are confirmed on the phone.">Preços e disponibilidade confirmam-se ao telefone.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA -->
+<section class="papel prova" id="prova">
+  <span class="mancha" style="width:380px;height:380px;left:30%;top:-140px"></span>
+  <span class="mancha" style="width:320px;height:320px;right:-60px;bottom:-60px"></span>
+  <div class="wrap">
+    <p class="kicker rv" data-pt="Quem lá vai" data-en="Who goes there">Quem lá vai</p>
+    <h2 class="rv" data-pt="Mais de mil e seiscentas críticas." data-en="More than sixteen hundred reviews.">Mais de mil e seiscentas críticas.</h2>
+    <div class="grid">
+      <div class="nota rv">4,3<small data-pt="1.606 CRÍTICAS NO GOOGLE" data-en="1,606 GOOGLE REVIEWS">1.606 CRÍTICAS NO GOOGLE</small></div>
+      <div class="rv">
+        <blockquote><span data-pt="«Acessível a nível de preços, a comida muito boa, as sobremesas uma delícia.»" data-en="“Affordable prices, really good food, the desserts a delight.”">«Acessível a nível de preços, a comida muito boa, as sobremesas uma delícia.»</span><cite data-pt="Crítica no Google" data-en="Google review">Crítica no Google</cite></blockquote>
+        <blockquote><span data-pt="«O frango assado, as costelas e as batatas fritas não são congelados.»" data-en="“The roast chicken, the ribs and the fries are not frozen.”">«O frango assado, as costelas e as batatas fritas não são congelados.»</span><cite data-pt="Jorge García, Google · traduzido do espanhol" data-en="Jorge García, Google · translated from Spanish">Jorge García, Google · traduzido do espanhol</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A CASA -->
+<section class="escuro casa" id="casa">
+  <div class="wrap">
+    <p class="kicker rv" data-pt="A casa" data-en="The house">A casa</p>
+    <h2 class="rv" data-pt="Sala de mesa posta, adega à vista." data-en="Set tables, wine in sight.">Sala de mesa posta, adega à vista.</h2>
+    <div class="gal rv">
+      <figure class="foto g-a"><img src="media/sala-1.webp" alt="Sala de jantar com mesas postas" loading="lazy"></figure>
+      <figure class="foto g-b"><img src="media/frango-garfo.webp" alt="Frango assado a ser servido com o garfo" style="object-position:50% 40%" loading="lazy"></figure>
+      <figure class="foto g-c"><img src="media/vinho-barrica.webp" alt="Garrafas de vinho sobre uma barrica com rolhas" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="foto g-d"><img src="media/mesa-azeitonas.webp" alt="Mesa com azeitonas, pão e a ementa" loading="lazy"></figure>
+      <figure class="foto g-e"><img src="media/ementa.webp" alt="A ementa da casa, em português e inglês" loading="lazy"><figcaption data-pt="Ementa PT / EN" data-en="Menu PT / EN">Ementa PT / EN</figcaption></figure>
+      <figure class="foto g-f"><img src="media/vinho-prateleira.webp" alt="Prateleira de vinhos da casa" loading="lazy"></figure>
+      <figure class="foto g-g"><img src="media/sala-2.webp" alt="Sala com arcos e candeeiros" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- VISITA -->
+<section class="papel visita" id="visita">
+  <span class="mancha" style="width:400px;height:400px;left:-100px;bottom:-120px"></span>
+  <span class="mancha" style="width:300px;height:300px;right:10%;top:-100px"></span>
+  <div class="wrap">
+    <p class="kicker rv" data-pt="Como chegar" data-en="Finding us">Como chegar</p>
+    <h2 class="rv" data-pt="Na N125, à saída de Moncarapacho." data-en="On the N125, at the edge of Moncarapacho.">Na N125, à saída de Moncarapacho.</h2>
+    <div class="grid">
+      <div class="rv">
+        <dl class="dados">
+          <div><dt data-pt="Telefone" data-en="Phone">Telefone</dt><dd><a href="tel:+351289798586">289 798 586</a></dd></div>
+          <div><dt data-pt="Morada" data-en="Address">Morada</dt><dd>N125 51Z<br>8700-127 Moncarapacho</dd></div>
+          <div><dt data-pt="Horário" data-en="Hours">Horário</dt><dd>
+            <table class="h" id="horas"></table></dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn dark" href="tel:+351289798586" data-pt="Ligar" data-en="Call">Ligar</a>
+          <a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=37.0583852,-7.7662679" data-pt="Abrir no mapa" data-en="Open in Maps">Abrir no mapa</a>
+        </div>
+      </div>
+      <div class="mapa rv"><iframe title="Mapa: Frango da Ria, Moncarapacho" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=37.0583852,-7.7662679&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Frango da Ria · N125 51Z, 8700-127 Moncarapacho · <a href="tel:+351289798586">289 798 586</a></span>
+    <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
+    <span>Demo · Pacheco Studios</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var L='pt', TEL='289 798 586';
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  // dias: 0=domingo ... 6=sábado. null = encerrado; 'tc' = a confirmar
+  var DIAS={pt:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+  var H={0:[[12,15],[19,23]],1:[[12,15],[19,23]],2:'tc',3:null,4:[[12,15],[19,23]],5:[[12,15],[19,23]],6:[[12,15],[19,23]]};
+  var ITENS=[
+    {id:'mf',pt:'Meio frango piri-piri',en:'Half piri-piri chicken',d:{pt:'meio frango',en:'half chicken'}},
+    {id:'f',pt:'Frango inteiro piri-piri',en:'Whole piri-piri chicken',d:{pt:'frango inteiro',en:'whole chicken'}},
+    {id:'c',pt:'Costelas na brasa',en:'Coal-grilled ribs',d:{pt:'dose de costelas',en:'portion of ribs'}},
+    {id:'b',pt:'Bitoque',en:'Bitoque',d:{pt:'bitoque',en:'bitoque'}},
+    {id:'bc',pt:'Bife de cogumelos',en:'Mushroom steak',d:{pt:'bife de cogumelos',en:'mushroom steak'}},
+    {id:'bf',pt:'Batatas fritas',en:'Fries',d:{pt:'dose de batatas fritas',en:'portion of fries'}}
+  ];
+  var Q={};
+  var T={
+    pt:{aberto:'Aberto agora',fechado:'Fechado agora',abre:'abre às',fecha:'fecha às',hoje:'hoje',confirmar:'liga para confirmar',vazio:'Ainda sem nada. Carrega no +.',
+        frase0:'Escolhe o que queres levar.',pre:'Boa tarde, queria encomendar para levar: ',pos:'. A que horas posso passar?',ok:'Copiado',copiar:'Copiar frase',
+        encerrado:'Encerrado',tc:'a confirmar',mais:'Mais',menos:'Menos',nota:'Para levar'},
+    en:{aberto:'Open now',fechado:'Closed now',abre:'opens at',fecha:'closes at',hoje:'today',confirmar:'call to confirm',vazio:'Nothing yet. Tap +.',
+        frase0:'Pick what you want to take away.',pre:'Hello, I would like to order a takeaway: ',pos:'. What time can I pick it up?',ok:'Copied',copiar:'Copy sentence',
+        encerrado:'Closed',tc:'to be confirmed',mais:'More',menos:'Less',nota:'Takeaway'}
+  };
+  function agora(){
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    return {d:wd,m:(+o.hour)*60+(+o.minute)};
+  }
+  function pad(n){return (n<10?'0':'')+n}
+  function estado(){
+    var n=agora(),s=H[n.d],el=$('#estado'),t=$('#estadoTxt'),tt=T[L];
+    el.className='pill';
+    if(s==='tc'){t.textContent=tt.confirmar;return}
+    if(s){
+      for(var i=0;i<s.length;i++){
+        if(n.m>=s[i][0]*60&&n.m<s[i][1]*60){el.classList.add('open');t.textContent=tt.aberto+' · '+tt.fecha+' '+pad(s[i][1])+':00';return}
+        if(n.m<s[i][0]*60){el.classList.add('closed');t.textContent=tt.fechado+' · '+tt.abre+' '+pad(s[i][0])+':00';return}
+      }
+    }
+    el.classList.add('closed');t.textContent=tt.fechado;
+  }
+  function horas(){
+    var n=agora().d,tt=T[L],h='';
+    [1,2,3,4,5,6,0].forEach(function(d){
+      var s=H[d],v;
+      if(s==='tc')v='<span class="seal">'+tt.tc+'</span>';
+      else if(!s)v=tt.encerrado;
+      else v=s.map(function(x){return pad(x[0])+':00–'+pad(x[1])+':00'}).join(' · ');
+      h+='<tr'+(d===n?' class="hoje"':'')+'><td>'+DIAS[L][d]+'</td><td>'+v+'</td></tr>';
+    });
+    $('#horas').innerHTML=h;
+  }
+  function itens(){
+    var h='';
+    ITENS.forEach(function(it){
+      h+='<div class="item"><div><strong>'+it[L]+'</strong><small>'+T[L].nota+'</small></div><div class="qtd"><button type="button" data-id="'+it.id+'" data-s="-1" aria-label="'+T[L].menos+': '+it[L]+'">−</button><output id="q-'+it.id+'">'+(Q[it.id]||0)+'</output><button type="button" data-id="'+it.id+'" data-s="1" aria-label="'+T[L].mais+': '+it[L]+'">+</button></div></div>';
+    });
+    $('#itens').innerHTML=h;
+  }
+  function talao(){
+    var tt=T[L],li='',tot=0,partes=[];
+    ITENS.forEach(function(it){
+      var q=Q[it.id]||0; if(!q)return;
+      tot+=q; li+='<li><span>'+q+'× '+it[L]+'</span></li>'; partes.push(q+' '+it.d[L]);
+    });
+    $('#tl').innerHTML=li||'<li class="vazio">'+tt.vazio+'</li>';
+    $('#tn').textContent=tot;
+    $('#frase').textContent=partes.length?tt.pre+partes.join(', ')+tt.pos:tt.frase0;
+    $$('#itens output').forEach(function(o){o.textContent=Q[o.id.slice(2)]||0});
+  }
+  $('#itens').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var id=b.dataset.id,v=(Q[id]||0)+(+b.dataset.s);Q[id]=Math.max(0,Math.min(20,v));talao();
+  });
+  $('#copiar').addEventListener('click',function(){
+    var f=$('#frase').textContent,b=this;
+    var done=function(){b.textContent=T[L].ok;setTimeout(function(){b.textContent=T[L].copiar},1600)};
+    if(navigator.clipboard)navigator.clipboard.writeText(f).then(done,done);else done();
+  });
+  function lang(l){
+    L=l;document.documentElement.lang=l==='pt'?'pt-PT':'en';
+    $$('[data-pt]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+    $$('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    $('.logo').setAttribute('aria-label','Frango da Ria');
+    itens();talao();horas();estado();
+    try{localStorage.setItem('fr-lang',l)}catch(e){}
+  }
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){lang(b.dataset.l)})});
+  var sv=null;try{sv=localStorage.getItem('fr-lang')}catch(e){}
+  if(!sv&&/^en/i.test(navigator.language))sv='en';
+  $('#tdata').textContent=new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
+  lang(sv==='en'?'en':'pt');
+  setInterval(estado,60000);
+
+  // revelar + manchas
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.papel').forEach(function(e){io.observe(e)});
+
+  // vídeo do hero (opcional): só entra se os ficheiros existirem
+  var v=$('#vid'),mobile=matchMedia('(max-width:860px)').matches,src='media/'+(mobile?'hero-m.mp4':'hero.mp4');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    fetch(src,{method:'HEAD'}).then(function(r){
+      if(!r.ok)return;v.src=src;v.addEventListener('canplay',function(){v.classList.add('on');v.play().catch(function(){})},{once:true});
+    }).catch(function(){});
+  }
+
+  // brasas (canvas): faíscas a subir
+  var c=$('#brasas'),x=c.getContext('2d'),W,Hh,P=[];
+  function rs(){W=c.width=c.offsetWidth;Hh=c.height=c.offsetHeight}
+  function np(i){return {x:Math.random()*W,y:i?Math.random()*Hh:Hh+10,r:Math.random()*2+.6,v:Math.random()*.7+.25,a:Math.random()*Math.PI*2,s:Math.random()*.02+.005,h:Math.random()*30+10}}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    rs();addEventListener('resize',rs);
+    for(var i=0;i<46;i++)P.push(np(true));
+    (function loop(){
+      x.clearRect(0,0,W,Hh);
+      P.forEach(function(p,k){
+        p.y-=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*.6;
+        var al=Math.max(0,Math.min(1,p.y/Hh+.1));
+        x.beginPath();x.fillStyle='hsla('+p.h+',100%,58%,'+(al*.85)+')';x.shadowColor='hsl('+p.h+',100%,55%)';x.shadowBlur=10;
+        x.arc(p.x,p.y,p.r,0,6.283);x.fill();
+        if(p.y<-10)P[k]=np(false);
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
