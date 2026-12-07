@@ -36,3 +36,7 @@
 - **Fotos reais:** a ficha do Google, aberta pela ponte com a nova operação `fotosmaps`, deu 127 fotos de clientes (lista em `sites/jj-restaurante/media/recolha/g-ids.txt`, grandes em `recolha/gl/`). Há 20 no site. Não usei as que mostram caras de clientes (026, 062, 071).
 - Street View: só se vê a traseira com vedação. Não serve.
 - Tirei as imagens geradas da "cozinheira" (cozinha, maos-bolo, postigo) e a tarte. Ficam como ilustrativas só o `ensopado.webp` e o `quarto.webp`.
+
+## Ementa completa (07/12/2026)
+
+PDF do site eatbu (`https://cdn.website.dish.co/media/c9/10/1659898/Restaurante-JJ-Menu.pdf`, guardado em `sites/jj-restaurante/media/recolha/menu-jj.pdf`): foto de 4 folhas afixadas (Especialidades 1–7, Carne 8–18, Peixe 19–33, Marisco 34–39, Couvert, Sobremesas). Peixe e marisco quase todo a «PV» (preço variável) ou ao quilo. Data desconhecida: os preços da carne (ex.: picanha 8,50 €) são mais baixos que os da ementa do dia (16,00 €), por isso podem estar desatualizados. No site seguem com o selo «preços a confirmar». «Temos todo o tipo de caça por encomenda.»

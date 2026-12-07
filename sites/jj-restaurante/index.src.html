@@ -78,7 +78,7 @@ p{margin:0 0 1em}
 /* banner da apresentação */
 
 /* selo a confirmar */
-.ac{display:inline-flex;align-items:center;gap:5px;font:700 .68rem/1 var(--corpo);letter-spacing:.06em;text-transform:uppercase;color:var(--barra-txt);background:#FBEFD3;border:1px dashed #D9A845;border-radius:99px;padding:4px 9px;vertical-align:middle;white-space:nowrap}
+.ac{display:inline-flex;align-items:center;gap:5px;font:700 .72rem/1 var(--corpo);letter-spacing:.06em;text-transform:uppercase;color:var(--barra-txt);background:#FBEFD3;border:1px dashed #D9A845;border-radius:99px;padding:4px 9px;vertical-align:middle;white-space:nowrap}
 .escuro .ac{background:rgba(224,164,38,.16);color:#F3C766;border-color:rgba(224,164,38,.6)}
 
 /* botões */
@@ -569,6 +569,71 @@ main{padding-top:72px}
 .magda b{color:#F3C766}
 .magda-claro{background:var(--cal);color:var(--tinta);margin-top:20px}
 .magda-claro b{color:var(--anil)}
+/* ===== V9 · a carta (ementa) ===== */
+.carta-sec{padding-bottom:clamp(64px,9vw,110px)}
+.carta{position:relative;background:#fff;border:1px solid var(--linha);border-radius:22px;box-shadow:0 34px 60px -46px rgba(20,50,94,.55),0 2px 0 rgba(28,31,38,.03);overflow:clip}
+.carta::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--barra)}
+.ct-tabs{position:relative;display:flex;gap:2px;padding:22px clamp(14px,3vw,34px) 0;border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.ct-tabs::-webkit-scrollbar{display:none}
+.ct-tab{appearance:none;background:none;border:0;cursor:pointer;font:700 1rem/1 var(--corpo);color:var(--cinza);padding:14px 16px 18px;border-radius:10px 10px 0 0;white-space:nowrap;display:flex;align-items:baseline;gap:8px;scroll-snap-align:start;transition:color .2s var(--ease),background-color .2s var(--ease)}
+.ct-tab small{font:600 .74rem/1 var(--corpo);color:var(--barra-txt);font-variant-numeric:tabular-nums;opacity:.85}
+.ct-tab:hover{color:var(--tinta);background:var(--cal)}
+.ct-tab[aria-selected="true"]{color:var(--anil)}
+.ct-tab:focus-visible{outline:3px solid var(--anil);outline-offset:-3px}
+.ct-ind{position:absolute;left:0;bottom:-1px;height:4px;width:var(--w,0);transform:translateX(var(--x,0));background:var(--barra);border-radius:4px 4px 0 0;transition:transform .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1)}
+.ct-p{padding:clamp(24px,3.4vw,42px) clamp(18px,3.4vw,42px) clamp(28px,3.6vw,46px)}
+.ct-p[hidden]{display:none}
+.ct-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,28px)}
+.ct-cab h3{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.05}
+.ct-cab .mao{font-size:1.55rem;transform:rotate(-2deg);transform-origin:right bottom}
+.pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4.4vw,64px)}
+.pl li{display:flex;align-items:baseline;gap:10px;padding:15px 0;border-bottom:1px solid var(--cal-2)}
+.pl .n{font-weight:700;font-size:1.06rem;line-height:1.3;color:var(--tinta)}
+.pl .n span{display:block;font-weight:400;font-size:.9rem;color:var(--cinza);margin-top:3px}
+.pl .pts{flex:1;min-width:18px;border-bottom:2px dotted #CBC6B8;transform:translateY(-5px)}
+.pl .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--anil)}
+.pl .pr.q{font:700 1.2rem/1 var(--mao);color:var(--barra-txt)}
+.pl li:hover .n{color:var(--anil)}
+/* folha manuscrita: pratos do dia */
+.folha{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.folha-papel{position:relative;background:#FFFDF6;border:1px solid #E9E2CF;border-radius:6px;padding:26px clamp(18px,3vw,34px) 30px clamp(48px,6vw,64px);background-image:linear-gradient(90deg,transparent calc(clamp(36px,4.6vw,48px) - 1px),rgba(163,58,42,.35) calc(clamp(36px,4.6vw,48px) - 1px),rgba(163,58,42,.35) clamp(36px,4.6vw,48px),transparent clamp(36px,4.6vw,48px)),repeating-linear-gradient(180deg,transparent 0 47px,rgba(30,74,138,.16) 47px 48px);box-shadow:0 22px 34px -28px rgba(28,31,38,.45);transform:rotate(-.6deg)}
+.folha-papel h4{font:700 1.15rem/1 var(--corpo);letter-spacing:.02em;margin:0 0 12px;color:var(--tinta)}
+.mao-l{list-style:none;margin:0;padding:0}
+.mao-l li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:48px;font:700 clamp(1.45rem,2.6vw,1.8rem)/48px var(--mao);color:var(--anil)}
+.mao-l li b{font:700 .95rem/1 var(--corpo);color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.folha-lado p{color:var(--cinza);max-width:42ch}
+.folha-lado .sec-t{margin:0 0 16px}
+.folha-lado .btn{margin-top:22px}
+.folha-lado .mao{display:block;font-size:1.7rem;margin-bottom:12px}
+.ct-aviso{margin:0 clamp(18px,3.4vw,42px) clamp(26px,3.4vw,40px);padding:16px 18px;border-radius:12px;background:var(--cal);color:var(--cinza);font-size:.95rem}
+.ct-aviso b{color:var(--tinta)}
+/* movimento: a ementa escreve-se à mão */
+@media (prefers-reduced-motion: no-preference){
+  .js .ct-p.entra .pl li{animation:ctLinha .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(min(var(--i,0),10) * 38ms)}
+  .js .ct-p.entra .ct-cab{animation:ctLinha .5s cubic-bezier(.16,1,.3,1) both}
+  .js .ct-p.entra .mao-l li{animation:ctEscreve .7s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(120ms + min(var(--i,0),10) * 110ms)}
+  .js .ct-p.entra .mao-l li b{animation:ctPreco .4s ease-out both;animation-delay:calc(560ms + min(var(--i,0),10) * 110ms)}
+}
+@keyframes ctLinha{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ctEscreve{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ctPreco{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ct-ind{transition:none}.js .ct-p.entra .pl li{animation:ctPreco .25s ease-out both}}
+.no-js-only{display:none}
+html:not(.js) .ct-tabs{display:none}
+html:not(.js) .ct-p[hidden]{display:block}
+@media (max-width:760px){
+  .pl{grid-template-columns:1fr}
+  .folha{grid-template-columns:1fr}
+  .folha-papel{transform:none;padding-left:46px}
+  .mao-l li{font-size:1.4rem}
+  .ct-tabs{position:sticky;top:64px;z-index:4;background:#fff;padding-top:14px}
+  .ct-tab{padding:12px 12px 16px;font-size:.95rem}
+}
+.ct-nota{margin:22px 0 0;padding-top:18px;border-top:1px dashed var(--linha);color:var(--cinza)}
+.ct-nota b{color:var(--tinta)}
+.ct-duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,64px)}
+.pl-1{grid-template-columns:1fr}
+@media (max-width:760px){.ct-duas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -882,70 +947,126 @@ main{padding-top:72px}
     <h2 class="pg-t" tabindex="-1">Cozinha regional algarvia.</h2>
     <p class="pg-lead">Os melhores preços você encontra aqui. <span class="ac">preços a confirmar</span></p>
   </section>
-  <section class="lat ementa" style="padding-bottom:80px">
-    <nav class="em-indice" aria-label="Partes da ementa">
-      <a href="#em-dia" class="on">Pratos do dia</a>
-      <a href="#em-casa">Da casa</a>
-      <a href="#em-peixe">Peixe e marisco</a>
-      <a href="#em-carne">Carne</a>
-      <a href="#em-fim">Para acabar</a>
-    </nav>
-    <div>
-      <div class="em-cat" id="em-dia">
-        <div class="em-cat-cab"><h3>Pratos do dia</h3><span class="mao">muda todos os dias</span></div>
-        <div class="em-foto"><div class="foto-barra"><img src="media/ementa-do-dia.webp" alt="A ementa do dia escrita à mão" loading="lazy" width="1600" height="900" onerror="this.remove()" style="object-position:78% 50%"></div><div class="foto-barra" style="background:linear-gradient(160deg,#E9D9B5,#C9A869)"><img src="media/feijoada.webp" alt="Feijoada no prato" loading="lazy" width="900" height="1600" onerror="this.remove()"></div></div>
-        <p style="color:var(--cinza)">Um exemplo de um dia, tal como estava escrito na ementa:</p>
-        <ul class="em-lista">
-          <li><div><b>Sopa de legumes</b></div><span class="pr">2,00 €</span></li>
-          <li><div><b>Ensopado de cabrito</b></div><span class="pr">11,00 €</span></li>
-          <li><div><b>Bochechas de porco estufadas</b></div><span class="pr">12,50 €</span></li>
-          <li><div><b>Lombo de porco com cogumelos</b></div><span class="pr">12,50 €</span></li>
-          <li><div><b>Mista de carne grelhada</b></div><span class="pr">10,00 €</span></li>
-          <li><div><b>Bitoque de frango com ovo</b></div><span class="pr">9,50 €</span></li>
+  <section class="lat carta-sec">
+    <div class="carta rv">
+      <div class="ct-tabs" role="tablist" aria-label="Partes da ementa">
+        <button class="ct-tab" role="tab" id="tab-hoje" aria-controls="ct-hoje" aria-selected="true">Pratos do dia</button>
+        <button class="ct-tab" role="tab" id="tab-casa" aria-controls="ct-casa" aria-selected="false" tabindex="-1">Da casa <small>8</small></button>
+        <button class="ct-tab" role="tab" id="tab-carne" aria-controls="ct-carne" aria-selected="false" tabindex="-1">Carne <small>11</small></button>
+        <button class="ct-tab" role="tab" id="tab-peixe" aria-controls="ct-peixe" aria-selected="false" tabindex="-1">Peixe <small>15</small></button>
+        <button class="ct-tab" role="tab" id="tab-marisco" aria-controls="ct-marisco" aria-selected="false" tabindex="-1">Marisco <small>6</small></button>
+        <button class="ct-tab" role="tab" id="tab-fim" aria-controls="ct-fim" aria-selected="false" tabindex="-1">Couvert e doces</button>
+        <span class="ct-ind" aria-hidden="true"></span>
+      </div>
+      <div class="ct-p" id="ct-hoje" role="tabpanel" aria-labelledby="tab-hoje">
+        <div class="folha">
+          <div class="folha-papel">
+            <h4>Pratos do dia</h4>
+            <ul class="mao-l">
+              <li>Sopa de legumes <b>2,00 €</b></li>
+              <li>Ensopado de cabrito <b>11,00 €</b></li>
+              <li>Bochechas de porco estufadas <b>12,50 €</b></li>
+              <li>Lombo de porco com cogumelos <b>12,50 €</b></li>
+              <li>Mista de carne grelhada <b>10,00 €</b></li>
+              <li>Bitoque de frango com ovo <b>9,50 €</b></li>
+            </ul>
+          </div>
+          <div class="folha-lado">
+            <span class="mao">escrita à mão, todos os dias</span>
+            <h3 class="sec-t" style="font-size:clamp(1.7rem,3.2vw,2.4rem)">Hoje há outra coisa.</h3>
+            <p>A ementa do dia muda todos os dias: uma panela, carnes na grelha e o peixe que chegou. Esta foi a de um desses dias. Para saber a de hoje, ligue: quem atende diz-lhe logo.</p>
+            <a class="btn btn-anil" href="tel:+351289793606"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Perguntar os de hoje</a>
+          </div>
+        </div>
+      </div>
+      <div class="ct-p" id="ct-casa" role="tabpanel" aria-labelledby="tab-casa" hidden>
+        <div class="ct-cab"><h3>Especialidades da casa</h3><span class="mao">as da casa</span></div>
+        <ul class="pl">
+          <li><span class="n">Bife à J.J</span><i class="pts" aria-hidden="true"></i><span class="pr">12,00 €</span></li>
+          <li><span class="n">Bacalhau à J.J</span><i class="pts" aria-hidden="true"></i><span class="pr">12,50 €</span></li>
+          <li><span class="n">Bacalhau assado na brasa</span><i class="pts" aria-hidden="true"></i><span class="pr">12,00 €</span></li>
+          <li><span class="n">Espetada de carne<span>Pendurada, servida à mesa.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">12,50 €</span></li>
+          <li><span class="n">Espetada de camarão<span>Pendurada, servida à mesa.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">12,50 €</span></li>
+          <li><span class="n">Arroz de tamboril<span>Para duas pessoas.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">27,50 €</span></li>
+          <li><span class="n">Arroz de marisco<span>Para duas pessoas.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">27,50 €</span></li>
+          <li><span class="n">Cataplanas<span>Várias. Pergunte quais há.</span></span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
         </ul>
       </div>
-      <div class="em-cat" id="em-casa">
-        <div class="em-cat-cab"><h3>Da casa</h3><span class="mao">para pedir com tempo</span></div>
-        <ul class="em-lista">
-          <li><div><b>Arroz de marisco</b></div></li>
-          <li><div><b>Cataplanas</b><span>Várias, pergunte quais há.</span></div></li>
-          <li><div><b>Espetada de gambas</b><span>Pendurada, servida à mesa.</span></div></li>
-          <li><div><b>Espetada de carne</b><span>Pendurada, servida à mesa.</span></div></li>
-          <li><div><b>Ensopado de cabrito</b></div></li>
-          <li><div><b>Feijoada</b></div></li>
+      <div class="ct-p" id="ct-carne" role="tabpanel" aria-labelledby="tab-carne" hidden>
+        <div class="ct-cab"><h3>Pratos de carne</h3><span class="mao">da grelha</span></div>
+        <ul class="pl">
+          <li><span class="n">Frango no churrasco<span>Meio ou inteiro.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 € · 11,50 €</span></li>
+          <li><span class="n">Febras de porco grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+          <li><span class="n">Entrecosto grelhado</span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+          <li><span class="n">Entrecosto de porco preto</span><i class="pts" aria-hidden="true"></i><span class="pr">8,00 €</span></li>
+          <li><span class="n">Costeletas de porco grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+          <li><span class="n">Secretos de porco ibérico</span><i class="pts" aria-hidden="true"></i><span class="pr">9,00 €</span></li>
+          <li><span class="n">Bife da vazia</span><i class="pts" aria-hidden="true"></i><span class="pr">10,00 €</span></li>
+          <li><span class="n">Bife com cogumelos</span><i class="pts" aria-hidden="true"></i><span class="pr">10,00 €</span></li>
+          <li><span class="n">Costeletas de cabrito grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr">12,00 €</span></li>
+          <li><span class="n">Picanha com ananás</span><i class="pts" aria-hidden="true"></i><span class="pr">8,50 €</span></li>
+          <li><span class="n">Omelete mista</span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+        </ul>
+        <p class="ct-nota"><b>Caça por encomenda.</b> Temos todo o tipo de caça: diga com antecedência.</p>
+      </div>
+      <div class="ct-p" id="ct-peixe" role="tabpanel" aria-labelledby="tab-peixe" hidden>
+        <div class="ct-cab"><h3>Pratos de peixe</h3><span class="mao">escolha na vitrine</span></div>
+        <ul class="pl">
+          <li><span class="n">Carapaus<span>Grelhados ou fritos.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+          <li><span class="n">Cavalas grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr">6,50 €</span></li>
+          <li><span class="n">Sardinhas assadas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Peixe-espada<span>Grelhado ou frito.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">10,00 €</span></li>
+          <li><span class="n">Besugos grelhados</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Bife de atum<span>Grelhado ou à algarvia.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">9,50 €</span></li>
+          <li><span class="n">Lulas grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Choquinhos<span>Grelhados ou fritos.</span></span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Salmão grelhado</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Douradas grelhadas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Linguado grelhado</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Salmonetes grelhados</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Corvina<span>Grelhada ou cozida.</span></span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Bife de peixe-agulha</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Sargos e bicas<span>Grelhados ou fritos.</span></span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
         </ul>
       </div>
-      <div class="em-cat" id="em-peixe">
-        <div class="em-cat-cab"><h3>Peixe e marisco</h3><span class="mao">escolha na vitrine</span></div>
-        <ul class="em-lista">
-          <li><div><b>Robalo grelhado</b><span>Com batata cozida e legumes.</span></div><span class="pr">13,50 €</span></li>
-          <li><div><b>Dourada grelhada</b><span>Com batata cozida e legumes.</span></div><span class="pr">15,00 €</span></li>
-          <li><div><b>Lulas grelhadas</b></div><span class="pr">15,00 €</span></li>
-          <li><div><b>Bifes de atum grelhados</b></div><span class="pr">15,00 €</span></li>
-          <li><div><b>Salmão grelhado</b></div><span class="pr">14,00 €</span></li>
-          <li><div><b>Sardinhas assadas</b></div><span class="pr">10,00 €</span></li>
-          <li><div><b>Carapaus e salmonetes</b><span>Conforme o dia.</span></div></li>
-          <li><div><b>Amêijoas</b></div></li>
+      <div class="ct-p" id="ct-marisco" role="tabpanel" aria-labelledby="tab-marisco" hidden>
+        <div class="ct-cab"><h3>Marisco</h3><span class="mao">conforme a maré</span></div>
+        <ul class="pl">
+          <li><span class="n">Conquilhas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Amêijoas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Sapateira</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+          <li><span class="n">Gambas cozidas</span><i class="pts" aria-hidden="true"></i><span class="pr q">Ao quilo</span></li>
+          <li><span class="n">Lagostins</span><i class="pts" aria-hidden="true"></i><span class="pr q">Ao quilo</span></li>
+          <li><span class="n">Camarão<span>Grelhado ou frito.</span></span><i class="pts" aria-hidden="true"></i><span class="pr q">Ao quilo</span></li>
         </ul>
       </div>
-      <div class="em-cat" id="em-carne">
-        <div class="em-cat-cab"><h3>Carne</h3></div>
-        <ul class="em-lista">
-          <li><div><b>Secretos de porco preto grelhados</b></div><span class="pr">15,00 €</span></li>
-          <li><div><b>Picanha com ananás</b></div><span class="pr">16,00 €</span></li>
-          <li><div><b>Mista de carne grelhada</b></div><span class="pr">10,00 €</span></li>
-          <li><div><b>Bitoque</b><span>Com ovo, batata frita e arroz.</span></div></li>
-        </ul>
+      <div class="ct-p" id="ct-fim" role="tabpanel" aria-labelledby="tab-fim" hidden>
+        <div class="ct-duas">
+          <div>
+            <div class="ct-cab"><h3>Couvert</h3></div>
+            <ul class="pl pl-1">
+            <li><span class="n">Pão</span><i class="pts" aria-hidden="true"></i><span class="pr">1,50 €</span></li>
+            <li><span class="n">Azeitonas</span><i class="pts" aria-hidden="true"></i><span class="pr">1,00 €</span></li>
+            <li><span class="n">Manteigas</span><i class="pts" aria-hidden="true"></i><span class="pr">0,75 €</span></li>
+            <li><span class="n">Pasta de sardinha</span><i class="pts" aria-hidden="true"></i><span class="pr">0,75 €</span></li>
+            <li><span class="n">Queijo</span><i class="pts" aria-hidden="true"></i><span class="pr">3,00 €</span></li>
+            <li><span class="n">Saladas diversas</span><i class="pts" aria-hidden="true"></i><span class="pr">4,00 €</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ct-cab"><h3>Sobremesas</h3><span class="mao">feitas cá</span></div>
+            <ul class="pl pl-1">
+            <li><span class="n">Fruta da época</span><i class="pts" aria-hidden="true"></i><span class="pr q">Preço do dia</span></li>
+            <li><span class="n">Salada de fruta</span><i class="pts" aria-hidden="true"></i><span class="pr">2,50 €</span></li>
+            <li><span class="n">Doces da casa</span><i class="pts" aria-hidden="true"></i><span class="pr">3,00 €</span></li>
+            <li><span class="n">Tartes e tortas<span>Várias.</span></span><i class="pts" aria-hidden="true"></i><span class="pr">3,00 €</span></li>
+            <li><span class="n">Pudim caseiro</span><i class="pts" aria-hidden="true"></i><span class="pr">3,00 €</span></li>
+            <li><span class="n">Semifrios</span><i class="pts" aria-hidden="true"></i><span class="pr">3,00 €</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="em-cat" id="em-fim">
-        <div class="em-cat-cab"><h3>Para acabar</h3></div>
-        <ul class="em-lista">
-          <li><div><b>Sobremesas caseiras</b><span>Pergunte quais há hoje.</span></div></li>
-          <li><div><b>Café</b></div></li>
-          <li><div><b>Vinhos, sangria e cerveja</b></div></li>
-        </ul>
-      </div>
-      <p class="aviso"><b>Alergias ou intolerâncias?</b> Diga a quem o atende antes de pedir. A cozinha explica o que leva cada prato. IVA incluído.</p>
+      <p class="ct-aviso"><b>Alergias ou intolerâncias?</b> Diga a quem o atende antes de pedir: a cozinha explica o que leva cada prato. IVA incluído.</p>
     </div>
   </section>
 </div>
@@ -1264,22 +1385,39 @@ main{padding-top:72px}
   }
   estado(); setInterval(estado, 60000);
 
-  /* ---------- ementa: índice ativo ---------- */
-  var cats = [].slice.call(document.querySelectorAll('.em-cat'));
-  var ind = [].slice.call(document.querySelectorAll('.em-indice a'));
-  ind.forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      var alvo = document.querySelector(a.getAttribute('href'));
-      if (alvo) alvo.scrollIntoView({behavior: reduz ? 'auto' : 'smooth', block:'start'});
+  /* ---------- a carta: separadores ---------- */
+  (function(){
+    var carta = document.querySelector('.carta'); if (!carta) return;
+    var tabs = [].slice.call(carta.querySelectorAll('.ct-tab'));
+    var pans = [].slice.call(carta.querySelectorAll('.ct-p'));
+    var ind = carta.querySelector('.ct-ind');
+    pans.forEach(function(p){ [].slice.call(p.querySelectorAll('.pl li, .mao-l li')).forEach(function(li, n){ li.style.setProperty('--i', n); }); });
+    function barra(t){ ind.style.setProperty('--x', t.offsetLeft + 'px'); ind.style.setProperty('--w', t.offsetWidth + 'px'); }
+    function abre(t, foco){
+      tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+      pans.forEach(function(p){ var on = p.id === t.getAttribute('aria-controls'); p.hidden = !on; p.classList.remove('entra'); if (on){ void p.offsetWidth; p.classList.add('entra'); } });
+      barra(t);
+      var bar = t.parentNode; if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: t.offsetLeft - 16, behavior: reduz ? 'auto' : 'smooth'});
+      if (foco) t.focus();
+      var top = carta.getBoundingClientRect().top; if (top < 0) window.scrollBy({top: top - 70, behavior: reduz ? 'auto' : 'smooth'});
+    }
+    tabs.forEach(function(t, n){
+      t.addEventListener('click', function(){ abre(t); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key, i = null;
+        if (k === 'ArrowRight') i = (n + 1) % tabs.length; else if (k === 'ArrowLeft') i = (n - 1 + tabs.length) % tabs.length; else if (k === 'Home') i = 0; else if (k === 'End') i = tabs.length - 1;
+        if (i !== null){ e.preventDefault(); abre(tabs[i], true); }
+      });
     });
-  });
-  if ('IntersectionObserver' in window){
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ ind.forEach(function(a){ var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && a.scrollIntoView && window.innerWidth < 980) a.parentNode.scrollLeft = a.offsetLeft - 20; }); } });
-    }, {rootMargin:'-30% 0px -60% 0px'});
-    cats.forEach(function(c){ io2.observe(c); });
-  }
+    var ativo = function(){ return tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]; };
+    window.addEventListener('resize', function(){ barra(ativo()); });
+    window.addEventListener('hashchange', function(){ if (location.hash === '#/ementa') setTimeout(function(){ abre(ativo()); }, 30); });
+    if ('IntersectionObserver' in window){
+      var vista = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ abre(ativo()); vista.disconnect(); } }); }, {threshold:.15});
+      vista.observe(carta);
+    } else abre(tabs[0]);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ barra(ativo()); });
+  })();
 
   /* ---------- mapa só a pedido ---------- */
   var mb = document.querySelector('[data-mapa-btn]');
