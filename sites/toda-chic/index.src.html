@@ -678,7 +678,7 @@ img,svg{display:block;max-width:100%}
 
 <script>
 /* LOJA: com servidor (teste local ou Supabase+Stripe) o catálogo e o stock vêm de lá; sem servidor, usa o catálogo embutido. */
-var LOJA = { api: window.LOJA_API || '' };
+var LOJA = { api: window.LOJA_API != null ? window.LOJA_API : (/^https?:$/.test(location.protocol) && !/pachecost\.com$/.test(location.hostname) ? '/api' : '') };
 var DADOS = __CATALOGO__;
 var PECAS = DADOS.pecas, CATS = DADOS.categorias, ESTS = DADOS.estacoes;
 var EST_NOME = {}; ESTS.forEach(function(e){ EST_NOME[e.id] = e.nome; });
@@ -1161,7 +1161,7 @@ function desenhaPagar(){
       '<div class="campo"><label for="c-nif">NIF na fatura (opcional)</label><input id="c-nif" inputmode="numeric" value="' + esc(c.nif || '') + '"></div>' +
       '<button type="submit" class="btn">Pagar ' + euro(totalSaco()) + ' com MB WAY</button><p class="erro" id="erro-pagar"></p>' +
       '<p class="duvida" style="margin-top:1rem">Ao pagar, aceitas os <a href="#/pagina/termos">termos e condições</a> e a <a href="#/pagina/trocas">política de trocas</a>.</p></form>' +
-    '<aside class="resumo-pagar"><div class="resumo" style="margin:0;max-width:none"><ul>' + resumo + '</ul><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes</dt><dd>a confirmar</dd><dt class="total">Total</dt><dd class="total">' + euro(totalSaco()) + '</dd></dl><p class="nota">O stock fica reservado durante 60 minutos enquanto pagas.</p></div></aside></div>';
+    '<aside class="resumo-pagar"><div class="resumo" style="margin:0;max-width:none"><ul>' + resumo + '</ul><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes</dt><dd>a confirmar</dd><dt class="total">Total</dt><dd class="total">' + euro(totalSaco()) + '</dd></dl><p class="nota">Vais pagar numa página segura da Stripe e confirmar na app MB WAY.</p></div></aside></div>';
   document.getElementById('form-pagar').addEventListener('submit', function(e){
     e.preventDefault(); var er = document.getElementById('erro-pagar'); er.textContent = '';
     var cl = { nome: v('c-nome'), telemovel: v('c-tel').replace(/\s/g, ''), email: v('c-email'), morada: v('c-morada'), cp: v('c-cp'), localidade: v('c-loc'), nif: v('c-nif') };

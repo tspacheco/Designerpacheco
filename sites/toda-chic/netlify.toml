@@ -9,3 +9,12 @@ Referrer-Policy = "strict-origin-when-cross-origin"
 for = "/media/*"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
+
+[functions]
+directory = "netlify/functions"
+included_files = ["catalogo.json"]
+
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/loja/:splat"
+status = 200
