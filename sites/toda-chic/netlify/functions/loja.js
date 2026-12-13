@@ -27,6 +27,10 @@ exports.handler = async (ev) => {
   try {
     const chave = process.env.STRIPE_SECRET_KEY;
 
+    if (ev.httpMethod === 'GET' && rota === '/diagnostico') {
+      return resp(200, { versao: 3, chave: chave ? chave.slice(0, 8) + '… (' + chave.length + ' caracteres)' : 'em falta' });
+    }
+
     if (ev.httpMethod === 'POST' && rota === '/encomendas') {
       if (!chave) return resp(503, { erro: 'O pagamento ainda não está ligado.' });
       const b = JSON.parse(ev.body || '{}');
@@ -60,7 +64,7 @@ exports.handler = async (ev) => {
 
       const base = (process.env.URL || 'https://' + (ev.headers.host || '')).replace(/\/$/, '');
       form.set('mode', 'payment');
-      form.append('payment_method_types[]', 'mb_way');
+      // sem payment_method_types: a Stripe usa os métodos ativos no painel (MB WAY)
       form.set('locale', 'pt');
       form.set('success_url', base + '/#/encomenda/{CHECKOUT_SESSION_ID}');
       form.set('cancel_url', base + '/#/saco');
