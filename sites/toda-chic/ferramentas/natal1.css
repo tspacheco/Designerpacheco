@@ -1,0 +1,59 @@
+/* ============ NATAL 1 · rosé e dourado ============
+   Mesma loja, com a noite de dezembro por cima: ameixa funda, fio de luzes douradas no herói,
+   filetes de ouro e uma montra de peças com brilho. Nada de vermelho de supermercado. */
+html[data-natal="1"]{
+  --ouro:#B8913F; --ouro-claro:#EBCF93; --ouro-texto:#7A5B1B; --ameixa:#2E1220; --ameixa-2:#4A1B30;
+  --fundo:#FAF2EC; --tinta:#2E1220;
+}
+html[data-natal="1"] ::selection{background:var(--ameixa-2);color:var(--ouro-claro)}
+html[data-natal="1"]{scrollbar-color:var(--ouro) var(--fundo)}
+html[data-natal="1"] ::-webkit-scrollbar-thumb{background:var(--ouro)}
+html[data-natal="1"] :focus-visible{outline-color:var(--ouro)}
+
+/* faixa de anúncio */
+.faixa-natal{background:var(--ameixa);color:var(--ouro-claro);text-align:center;padding:.5rem var(--pad);
+  font:400 12.5px/1.4 "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase}
+html[data-natal="1"] .topo{border-bottom-color:rgba(184,145,63,.45)}
+html[data-natal="1"] .menu a::after{background:var(--ouro)}
+
+/* herói: ameixa por cima da fotografia, filete de ouro e fio de luzes */
+html[data-natal="1"] .abertura{background:var(--ameixa)}
+html[data-natal="1"] .abertura .veu{
+  background:linear-gradient(180deg,rgba(46,18,32,.46) 0%,rgba(46,18,32,.04) 30%,rgba(46,18,32,.5) 60%,rgba(46,18,32,.94) 100%),
+             linear-gradient(270deg,rgba(46,18,32,.55) 0%,rgba(46,18,32,.12) 50%,transparent 75%)}
+html[data-natal="1"] .abertura .sobre{color:var(--ouro-claro);display:flex;align-items:center;gap:.8rem}
+html[data-natal="1"] .abertura .sobre::before{content:"";width:2.6rem;height:1px;background:var(--ouro-claro)}
+html[data-natal="1"] .abertura h1{max-width:13ch}
+html[data-natal="1"] .abertura h1 em{color:var(--ouro-claro)}
+html[data-natal="1"] .abertura .btn.linha:hover{border-color:var(--ouro-claro)}
+.luzes{position:absolute;left:0;right:0;top:0;z-index:2;height:52px;pointer-events:none}
+.luzes svg{display:block;max-width:100%}
+.luzes .fio{fill:none;stroke:rgba(235,207,147,.55);stroke-width:1.2;opacity:0;animation:fio-entra 1.1s var(--ease) .1s forwards}
+.luzes .b{fill:var(--ouro-claro);opacity:0;filter:drop-shadow(0 0 5px rgba(235,207,147,.95)) drop-shadow(0 0 14px rgba(235,207,147,.55));
+  animation:luz-acende .7s var(--ease) forwards,luz-brilha 3.6s ease-in-out infinite}
+@keyframes fio-entra{to{opacity:1}}
+@keyframes luz-acende{from{opacity:0;transform:scale(.4)}to{opacity:.95;transform:scale(1)}}
+@keyframes luz-brilha{0%,100%{opacity:.95}50%{opacity:.55}}
+.luzes .b{transform-box:fill-box;transform-origin:center}
+
+/* faixas escuras ganham ameixa e filete dourado */
+html[data-natal="1"] .promessas{background:var(--ameixa);border-bottom:1px solid rgba(184,145,63,.5)}
+html[data-natal="1"] .promessas svg{stroke:var(--ouro-claro)}
+html[data-natal="1"] .confianca{background:var(--ameixa)}
+html[data-natal="1"] .faixa-promo{background:linear-gradient(100deg,var(--ameixa-2) 0%,var(--ameixa) 100%);border-color:rgba(184,145,63,.7)}
+html[data-natal="1"] .faixa-promo .kicker{color:var(--ouro-claro)}
+html[data-natal="1"] .rodape{border-top:1px solid rgba(184,145,63,.55)}
+
+/* montra de Natal */
+.natal-destaque{padding-top:clamp(2.6rem,6vw,4.4rem);padding-bottom:0}
+.natal-destaque .dentro{max-width:1220px;margin:0 auto}
+html[data-natal="1"] .natal-destaque .cabeca{position:relative;padding-top:1.6rem}
+html[data-natal="1"] .natal-destaque .cabeca::before{content:"";position:absolute;left:0;top:0;width:3.4rem;height:2px;background:var(--ouro)}
+html[data-natal="1"] .natal-destaque .cabeca h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+html[data-natal="1"] .natal-destaque .cabeca .info{color:var(--ouro-texto)}
+.natal-destaque .grelha{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.natal-destaque .grelha{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){
+  .luzes .fio{animation:none;opacity:1}
+  .luzes .b{animation:none;opacity:.9}
+}

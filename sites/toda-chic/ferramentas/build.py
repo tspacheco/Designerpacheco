@@ -4,7 +4,7 @@
 Correr a partir de sites/toda-chic:  python3 ferramentas/build.py
 (Depois de mudar fotos, correr primeiro ferramentas/fotos.py.)
 """
-import json, os, re
+import json, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RAIZ)
@@ -27,10 +27,14 @@ for p in cat['pecas']:
         if f and not os.path.exists('media/produtos/' + f):
             raise SystemExit('falta media/produtos/' + f + ' (peça ' + p['id'] + ') — corre ferramentas/fotos.py')
 
+natal = int(sys.argv[sys.argv.index('--natal') + 1]) if '--natal' in sys.argv else 0
+css_natal = open('ferramentas/natal%d.css' % natal, encoding='utf-8').read() if natal else ''
+destino = 'index-natal-%d.html' % natal if natal else 'index.html'
+
 dados = json.dumps(cat, ensure_ascii=False, separators=(',', ':'))
-out = src.replace('/*__FONTES__*/', fontes).replace('__CATALOGO__', dados)
+out = src.replace('/*__FONTES__*/', fontes).replace('__CATALOGO__', dados).replace('/*__NATAL_CSS__*/', css_natal).replace('/*__NATAL_JS__*/', 'window.TEMA_NATAL=%d;' % natal)
 assert '__CATALOGO__' not in out and '/*__FONTES__*/' not in out
-open('index.html', 'w', encoding='utf-8').write(out)
+open(destino, 'w', encoding='utf-8').write(out)
 painel = open('painel.src.html', encoding='utf-8').read().replace('/*__FONTES__*/', fontes)
 open('painel.html', 'w', encoding='utf-8').write(painel)
 print('index.html: %.0f KB · %d peças · %d fotos' % (len(out.encode()) / 1024, len(cat['pecas']),

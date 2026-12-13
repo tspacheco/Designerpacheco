@@ -1,0 +1,63 @@
+/* ============ NATAL 2 · ideias para oferecer ============
+   A loja como montra de presentes: creme, vermelho cereja e verde pinho, com laço de fita
+   nas faixas e neve miúda a cair devagar no herói. */
+html[data-natal="2"]{
+  --cereja:#9E1B32; --pinho:#1F3D33; --pinho-2:#2B5244; --creme:#FBF3E6; --palha:#E8D6B3;
+  --fundo:#FBF3E6; --tinta:#26191B; --rosa-acao:#9E1B32; --rosa:#9E1B32; --rosae:#7A1226;
+}
+html[data-natal="2"] ::selection{background:var(--cereja);color:#fff}
+html[data-natal="2"]{scrollbar-color:var(--cereja) var(--creme)}
+html[data-natal="2"] ::-webkit-scrollbar-thumb{background:var(--cereja)}
+html[data-natal="2"] :focus-visible{outline-color:var(--pinho)}
+
+/* faixa de anúncio: pinho com fita de cereja por baixo */
+.faixa-natal{background:var(--pinho);color:var(--palha);text-align:center;padding:.5rem var(--pad);
+  font:400 12.5px/1.4 "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;
+  border-bottom:3px solid var(--cereja)}
+html[data-natal="2"] .menu a::after{background:var(--cereja)}
+
+/* herói */
+html[data-natal="2"] .abertura{background:var(--pinho)}
+html[data-natal="2"] .abertura .veu{
+  background:linear-gradient(180deg,rgba(31,61,51,.4) 0%,rgba(31,61,51,.04) 32%,rgba(31,61,51,.55) 62%,rgba(24,40,34,.95) 100%),
+             linear-gradient(270deg,rgba(31,61,51,.5) 0%,rgba(31,61,51,.1) 50%,transparent 75%)}
+html[data-natal="2"] .abertura .sobre{color:var(--palha)}
+html[data-natal="2"] .abertura h1 em{color:#fff;font-style:italic;box-shadow:inset 0 -.14em 0 var(--cereja)}
+html[data-natal="2"] .abertura .btn:not(.linha){background:var(--cereja);border-color:var(--cereja);color:#fff}
+html[data-natal="2"] .abertura .btn:not(.linha):hover{background:#fff;color:var(--cereja)}
+
+/* neve: o contentor das luzes passa a ser neve miúda */
+.luzes{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;height:auto}
+.luzes svg{display:none}
+.luzes::before,.luzes::after{content:"";position:absolute;left:0;right:0;top:-100%;height:200%;
+  background-repeat:repeat;opacity:.85;animation:neve 26s linear infinite}
+.luzes::before{
+  background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.6px,transparent 2.4px),
+                   radial-gradient(circle,rgba(255,255,255,.7) 0 1.2px,transparent 2px);
+  background-size:170px 190px,110px 130px;background-position:12px 20px,64px 70px}
+.luzes::after{
+  background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 2.4px,transparent 3.4px),
+                   radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 1.8px);
+  background-size:260px 240px,90px 100px;background-position:90px 40px,20px 10px;animation-duration:38s}
+@keyframes neve{to{transform:translateY(50%)}}
+
+/* faixas escuras em pinho, com fita de cereja */
+html[data-natal="2"] .promessas{background:var(--pinho);border-bottom:3px solid var(--cereja)}
+html[data-natal="2"] .promessas svg{stroke:var(--palha)}
+html[data-natal="2"] .confianca{background:var(--pinho)}
+html[data-natal="2"] .faixa-promo{background:linear-gradient(100deg,var(--cereja) 0%,#7A1226 100%);border-color:var(--palha)}
+html[data-natal="2"] .rodape{border-top:3px solid var(--cereja)}
+
+/* montra de presentes: cartões com laço */
+.natal-destaque{padding-top:clamp(2.6rem,6vw,4.4rem);padding-bottom:0}
+.natal-destaque .dentro{max-width:1220px;margin:0 auto}
+html[data-natal="2"] .natal-destaque .dentro{background:#fff;border:1px solid var(--palha);border-top:6px solid var(--cereja);
+  padding:clamp(1.4rem,3.4vw,2.6rem);position:relative}
+html[data-natal="2"] .natal-destaque .dentro::before{content:"";position:absolute;top:-6px;left:50%;width:44px;height:6px;
+  transform:translateX(-50%);background:var(--pinho)}
+html[data-natal="2"] .natal-destaque .cabeca h2{font-size:clamp(2rem,4.6vw,3.2rem);color:var(--pinho)}
+html[data-natal="2"] .natal-destaque .cabeca .info{color:var(--cereja)}
+.natal-destaque .grelha{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.natal-destaque .grelha{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.natal-destaque .grelha{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.luzes::before,.luzes::after{animation:none;transform:translateY(25%)}}
