@@ -797,14 +797,14 @@ function cartao(p, i){
   var chips = p.cores.map(function(c, j){
     return '<span class="chip" style="background:' + c.hex + '" title="' + esc(c.nome) + '" aria-hidden="true"></span>';
   }).join('');
-  var tamTxt = (p.tam || 'Tamanho a confirmar').replace(/^Tamanho único · /, 'Único · ');
+  var tamTxt = (p.tam || (p.cat === 'beleza' ? '' : 'Tamanho a confirmar')).replace(/^Tamanho único · /, 'Único · ');
   return '<article class="peca revela" style="transition-delay:' + Math.min(i, 8) * 45 + 'ms">' +
     '<a class="figura" href="#/p/' + p.id + '" tabindex="-1" aria-hidden="true">' +
       '<img src="' + fotoDe(p) + '" alt="" loading="lazy" width="880" height="1100">' + seloDe(p) + '</a>' +
     botaoFav(p.id) +
     '<div class="corpo">' +
       '<h3><a href="#/p/' + p.id + '">' + esc(p.nome) + '</a></h3>' +
-      '<span class="ref">' + esc(p.sub ? p.sub + ' · ' + tamTxt : tamTxt) + '</span>' +
+      '<span class="ref">' + esc([p.sub, tamTxt].filter(Boolean).join(' · ')) + '</span>' +
       '<div class="chips" aria-label="Cores: ' + esc(p.cores.map(function(c){ return c.nome; }).join(', ')) + '">' + chips + '</div>' +
       '<div class="preco">' + precoHtml(p) + '</div>' +
     '</div></article>';
