@@ -92,6 +92,6 @@ exports.handler = async (ev) => {
     return resp(404, { erro: 'Rota desconhecida' });
   } catch (err) {
     console.error(err);
-    return resp(500, { erro: 'Não foi possível abrir o pagamento. Tenta outra vez.' });
+    return resp(500, { erro: 'Não foi possível abrir o pagamento. Tenta outra vez. (' + limpa(err.message, 160) + ')' });
   }
 };
