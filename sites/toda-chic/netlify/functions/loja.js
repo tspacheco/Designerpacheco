@@ -18,7 +18,7 @@ async function stripe(chave, metodo, caminho, form) {
     body: form ? form.toString() : undefined,
   });
   const j = await r.json();
-  if (!r.ok) throw new Error((j.error && j.error.message) || 'Stripe ' + r.status);
+  if (!r.ok) throw new Error(((j.error && j.error.message) || 'Stripe ' + r.status) + (j.error && j.error.param ? ' [' + j.error.param + ']' : ''));
   return j;
 }
 
@@ -65,17 +65,10 @@ exports.handler = async (ev) => {
       form.set('success_url', base + '/#/encomenda/{CHECKOUT_SESSION_ID}');
       form.set('cancel_url', base + '/#/saco');
       if (c.email) form.set('customer_email', c.email);
-      // para a dona ver no painel da Stripe a quem enviar
-      form.set('payment_intent_data[shipping][name]', c.nome);
-      form.set('payment_intent_data[shipping][phone]', '+351' + c.telemovel);
-      form.set('payment_intent_data[shipping][address][line1]', c.morada);
-      form.set('payment_intent_data[shipping][address][postal_code]', c.cp);
-      form.set('payment_intent_data[shipping][address][city]', c.localidade);
-      form.set('payment_intent_data[shipping][address][country]', 'PT');
-      form.set('payment_intent_data[description]', 'Toda Chic · ' + c.nome);
-      form.set('payment_intent_data[metadata][telemovel]', c.telemovel);
-      if (c.nif) form.set('payment_intent_data[metadata][nif]', c.nif);
+      // para a dona ver no painel da Stripe a quem enviar (em metadados: o mínimo de campos para o MB WAY aceitar o pedido)
+      form.set('metadata[nome]', c.nome);
       form.set('metadata[telemovel]', c.telemovel);
+      form.set('metadata[morada]', c.morada + ', ' + c.cp + ' ' + c.localidade);
       if (c.nif) form.set('metadata[nif]', c.nif);
 
       const s = await stripe(chave, 'POST', '/checkout/sessions', form);
