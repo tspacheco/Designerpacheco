@@ -1233,9 +1233,27 @@ function luzesNatal(){
   }
   el.innerHTML = '<svg width="' + w + '" height="52" viewBox="0 0 ' + w + ' 52"><path class="fio" d="' + d + '"/>' + bulbs + '</svg>';
 }
+function trenoNatal(){
+  var topo = document.querySelector('.topo'); if (!topo || topo.querySelector('.ceu')) return;
+  var rena = function(x, lider){
+    return '<g transform="translate(' + x + ' 0)"><ellipse cx="12" cy="30" rx="10" ry="5"/><path d="M19 28L25 19L28.5 21L22 31Z"/><ellipse cx="27.5" cy="18" rx="4.2" ry="2.5"/>' +
+      '<path class="t" d="M24 16L21 9M22.6 12.4L18.8 11.2M21.6 10.4L23.6 6.6M26 16L25.4 9.4M25.6 11.6L28.4 9"/>' +
+      '<path class="t p1" d="M19 33L25 39M17 34L21 41"/><path class="t p2" d="M5 33L-1 38M7 34L3 41"/><path d="M2 28L-2 26L1 30Z"/>' +
+      (lider ? '<circle class="nariz" cx="31.6" cy="18.4" r="1.7"/>' : '') + '</g>';
+  };
+  var svg = '<svg viewBox="-30 0 250 52" width="250" height="52" aria-hidden="true">' +
+    '<circle class="rasto" cx="-6" cy="40" r="1.4"/><circle class="rasto" cx="-15" cy="36" r="1.1" style="opacity:.45"/><circle class="rasto" cx="-25" cy="41" r=".9" style="opacity:.25"/>' +
+    '<path class="t" d="M2 45Q-1 51 8 51L56 51M18 44V51M44 44V51"/><path d="M10 30H46Q55 30 55 40L51 44H14Q8 44 8 38Z"/>' +
+    '<circle cx="16" cy="25" r="6.5"/><path d="M25 31Q25 18 33 18Q41 18 41 31Z"/><circle cx="33" cy="14.6" r="4.2"/><path d="M28.8 12.6H37.2L42.4 4.4Z"/><circle cx="42.8" cy="4.6" r="1.7"/>' +
+    '<path class="t r" d="M40 23Q120 14 214 25"/>' + rena(74) + rena(110) + rena(146) + rena(182, true) + '</svg>';
+  var ceu = document.createElement('div'); ceu.className = 'ceu'; ceu.setAttribute('aria-hidden', 'true');
+  ceu.innerHTML = '<div class="treno"><div class="voo">' + svg + '</div></div>';
+  topo.insertBefore(ceu, topo.firstChild);
+}
 function desenhaNatal(){
   var N = window.TEMA_NATAL, T = NATAL[N]; if (!T) return;
   document.documentElement.setAttribute('data-natal', N);
+  trenoNatal();
   var f = document.getElementById('faixa-natal'); f.textContent = T.faixa; f.hidden = false;
   var h = document.querySelector('.abertura');
   if (h && !h.getAttribute('data-natal-ok')) {
