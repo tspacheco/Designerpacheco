@@ -1206,6 +1206,10 @@ def main():
             shutil.copy(antigo, os.path.join(DIST, f))
 
     n = copiar_sites(portfolio, linguas)
+    # auditorias privadas (uma página por negócio, só com o link): auditorias/<slug>/ → /p/<slug>/ (noindex pelo _headers)
+    aud = os.path.join(AQUI, "auditorias")
+    if os.path.isdir(aud):
+        shutil.copytree(aud, os.path.join(DIST, "p"), dirs_exist_ok=True)
     for lang, c in linguas.items():
         og_png(fontes, c["og"], os.path.join(DIST, "media", f"og-{lang}.png"))
     # os três carros da intro (fotografias recortadas, frente à direita, WebP com transparência)
