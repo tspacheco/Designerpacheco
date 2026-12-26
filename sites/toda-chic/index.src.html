@@ -574,7 +574,7 @@ img,svg{display:block;max-width:100%}
         </div>
         <div class="garantia">
           <svg viewBox="0 0 24 24"><path d="M4 8h10v8H4zM14 11h4l2 3v2h-6z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
-          <div><h3>Entrega em 2 a 3 dias úteis</h3><p>Enviamos para qualquer ponto de Portugal depois de confirmado o pagamento. Portes: a confirmar.</p></div>
+          <div><h3>Entrega em 2 a 3 dias úteis</h3><p>Enviamos para qualquer ponto de Portugal depois de confirmado o pagamento. Os portes de envio aparecem na página de pagamento.</p></div>
         </div>
         <div class="garantia">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5"/><path d="M9 12l2.5 2.5L21 5"/></svg>
@@ -594,7 +594,7 @@ img,svg{display:block;max-width:100%}
       <p class="sub">O que as clientes perguntam antes de comprar.</p>
       <div class="dobras">
         <details><summary>Como pago?</summary><div><p>Por MB WAY, antes do envio. Na loja final, o pagamento pede o número de telemóvel e confirma-se na app.</p></div></details>
-        <details><summary>Entregam onde e em quanto tempo?</summary><div><p>Em todo o país, em 2 a 3 dias úteis depois de confirmado o pagamento. Portes: a confirmar antes do lançamento.</p></div></details>
+        <details><summary>Entregam onde e em quanto tempo?</summary><div><p>Em todo o país, em 2 a 3 dias úteis depois de confirmado o pagamento. Os portes de envio aparecem na página de pagamento.</p></div></details>
         <details><summary>O que quer dizer “tamanho único, veste do S ao L”?</summary><div><p>É uma peça com elasticidade, feita para vestir bem em corpos do S ao L. Com dúvidas, manda-nos as tuas medidas por WhatsApp e ajudamos a decidir.</p></div></details>
         <details><summary>Posso trocar ou devolver?</summary><div><p>Não aceitamos trocas nem devoluções. Por isso, fala connosco antes de comprares: respondemos a todas as dúvidas de tamanho e cor.</p></div></details>
       </div>
@@ -704,6 +704,7 @@ var WA = 'https://wa.me/351933668148';
 var CORACAO = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>';
 
 /* ---------- utilidades ---------- */
+var PORTES = 8.93;
 function euro(v){ return v == null ? 'Preço a confirmar' : v.toFixed(2).replace('.', ',') + ' €'; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function urlFoto(f){ return /^(https?:|data:)/.test(f) ? f : 'media/produtos/' + f; }
@@ -961,7 +962,7 @@ function desenhaProduto(id){
       '<div class="dobras">' +
         (p.cat === 'beleza' ? '' : '<details><summary>Guia de tamanhos</summary><div><p>' + esc(p.tam || 'Tamanho a confirmar com a loja.') + '</p>' +
           (p.stockNota ? '<p>' + esc(p.stockNota) + '.</p>' : '') + GUIA + '<p><a href="#/pagina/guia-tamanhos" style="color:var(--rosae);text-decoration:underline;text-underline-offset:3px">Ver o guia completo e como medir</a></p></div></details>') +
-        '<details><summary>Envio e pagamento</summary><div><p>Pagamento antecipado por MB WAY ou cartão. Entrega em 2 a 3 dias úteis, em todo o país.</p><p>Portes: a confirmar antes do lançamento da loja.</p></div></details>' +
+        '<details><summary>Envio e pagamento</summary><div><p>Pagamento antecipado por MB WAY ou cartão. Entrega em 2 a 3 dias úteis, em todo o país.</p><p>Os portes de envio aparecem na página de pagamento.</p></div></details>' +
         '<details><summary>Trocas e devoluções</summary><div><p>Não aceitamos trocas nem devoluções. Se tiveres dúvidas no tamanho ou na cor, fala connosco antes de comprares.</p></div></details>' +
       '</div>' +
     '</div>';
@@ -1040,7 +1041,7 @@ function desenhaLista(){
   }).join('');
   d.innerHTML = '<div class="cabeca"><h2>O teu saco</h2><span class="info">' + (saco.length ? unidadesSaco() + (unidadesSaco() === 1 ? ' peça' : ' peças') : '') + '</span></div>' +
     (saco.length ? '<div class="lista" id="linhas-saco">' + linhas + '</div>' +
-      '<div class="resumo"><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes</dt><dd>a confirmar</dd><dt class="total">Total</dt><dd class="total">' + euro(totalSaco()) + '</dd></dl>' +
+      '<div class="resumo"><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes</dt><dd>calculados no pagamento</dd><dt class="total">Subtotal</dt><dd class="total">' + euro(totalSaco()) + '</dd></dl>' +
       (LOJA.api ? '<a class="btn" id="pagar" href="#/pagar">Pagar com <span class="mbway">MB WAY</span> ou cartão</a>' : '<button type="button" class="btn" id="pagar">Pagar com <span class="mbway">MB WAY</span> ou cartão</button>') +
       '<p class="nota">O MB WAY pede o teu número de telemóvel e confirmas o pagamento na app, em segundos.</p></div>' :
       '<div class="vazio"><strong>O saco está vazio</strong><a href="#/c/todas" style="text-decoration:underline">Ver as peças</a></div>');
@@ -1071,7 +1072,7 @@ var PAGINAS = {
     '<a href="https://www.instagram.com/_toda.chiic" target="_blank" rel="noopener"><small>Instagram</small>@_toda.chiic</a>' +
     '<div><small>E-mail</small>a confirmar</div></div>'},
   faq: {t: 'Perguntas frequentes', h: '<h2>Como pago?</h2><p>Por MB WAY, antes do envio. Na loja final, o pagamento pede o número de telemóvel e confirma-se na app.</p>' +
-    '<h2>Entregam onde e em quanto tempo?</h2><p>Em todo o país, em 2 a 3 dias úteis depois de confirmado o pagamento. Portes: a confirmar antes do lançamento.</p>' +
+    '<h2>Entregam onde e em quanto tempo?</h2><p>Em todo o país, em 2 a 3 dias úteis depois de confirmado o pagamento. Os portes de envio aparecem na página de pagamento.</p>' +
     '<h2>O que quer dizer “tamanho único, veste do S ao L”?</h2><p>É uma peça com elasticidade, feita para vestir bem em corpos do S ao L. Se tiveres dúvidas, manda-nos as tuas medidas por WhatsApp e ajudamos a decidir.</p>' +
     '<h2>Posso trocar ou devolver?</h2><p>Não aceitamos trocas nem devoluções. Por isso, fala connosco antes de comprares: respondemos a todas as dúvidas de tamanho e cor.</p>' +
     '<h2>Como sei se ainda há stock?</h2><p>Em cada peça dizemos quantas unidades existem por cor. Quando resta uma, aparece “última unidade”.</p>' +
@@ -1165,9 +1166,9 @@ function desenhaPagar(){
       '<div class="campo"><label for="c-morada">Morada de entrega</label><input id="c-morada" autocomplete="street-address" required value="' + esc(c.morada || '') + '"></div>' +
       '<div class="duplo"><div class="campo"><label for="c-cp">Código postal</label><input id="c-cp" autocomplete="postal-code" placeholder="0000-000" required value="' + esc(c.cp || '') + '"></div><div class="campo"><label for="c-loc">Localidade</label><input id="c-loc" autocomplete="address-level2" required value="' + esc(c.localidade || '') + '"></div></div>' +
       '<div class="campo"><label for="c-nif">NIF na fatura (opcional)</label><input id="c-nif" inputmode="numeric" value="' + esc(c.nif || '') + '"></div>' +
-      '<button type="submit" class="btn">Pagar ' + euro(totalSaco()) + ' com MB WAY ou cartão</button><p class="erro" id="erro-pagar"></p>' +
+      '<button type="submit" class="btn">Pagar ' + euro(totalSaco() + PORTES) + ' com MB WAY ou cartão</button><p class="erro" id="erro-pagar"></p>' +
       '<p class="duvida" style="margin-top:1rem">Ao pagar, aceitas os <a href="#/pagina/termos">termos e condições</a> e a <a href="#/pagina/trocas">política de trocas</a>.</p></form>' +
-    '<aside class="resumo-pagar"><div class="resumo" style="margin:0;max-width:none"><ul>' + resumo + '</ul><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes</dt><dd>a confirmar</dd><dt class="total">Total</dt><dd class="total">' + euro(totalSaco()) + '</dd></dl><p class="nota">Vais pagar numa página segura da Stripe, por MB WAY ou cartão.</p></div></aside></div>';
+    '<aside class="resumo-pagar"><div class="resumo" style="margin:0;max-width:none"><ul>' + resumo + '</ul><dl><dt>Peças</dt><dd>' + euro(totalSaco()) + '</dd><dt>Portes de envio</dt><dd>' + euro(PORTES) + '</dd><dt class="total">Total</dt><dd class="total">' + euro(totalSaco() + PORTES) + '</dd></dl><p class="nota">Vais pagar numa página segura da Stripe, por MB WAY ou cartão.</p></div></aside></div>';
   document.getElementById('form-pagar').addEventListener('submit', function(e){
     e.preventDefault(); var er = document.getElementById('erro-pagar'); er.textContent = '';
     var cl = { nome: v('c-nome'), telemovel: v('c-tel').replace(/\s/g, ''), email: v('c-email'), morada: v('c-morada'), cp: v('c-cp'), localidade: v('c-loc'), nif: v('c-nif') };
@@ -1177,7 +1178,7 @@ function desenhaPagar(){
     var b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'A preparar o pagamento…';
     pedeLoja('POST', '/encomendas', { linhas: saco.map(function(l){ return { peca: l.id, cor: l.cor, tam: l.tam, qt: l.qt }; }), cliente: cl, retorno: location.href.split('#')[0] })
       .then(function(r){ if (r.checkoutUrl) location.href = r.checkoutUrl; else location.hash = '#/encomenda/' + r.token; })
-      .catch(function(x){ er.textContent = x.message; b.disabled = false; b.textContent = 'Pagar ' + euro(totalSaco()) + ' com MB WAY ou cartão'; recarregaCatalogo(); });
+      .catch(function(x){ er.textContent = x.message; b.disabled = false; b.textContent = 'Pagar ' + euro(totalSaco() + PORTES) + ' com MB WAY ou cartão'; recarregaCatalogo(); });
   });
   function v(id){ return document.getElementById(id).value.trim(); }
   document.title = 'Pagar — Toda Chic';

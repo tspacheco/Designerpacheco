@@ -4,6 +4,7 @@
 // A chave secreta vem SÓ da variável de ambiente STRIPE_SECRET_KEY (Netlify > Site configuration > Environment variables).
 const catalogo = require('../../catalogo.json');
 
+const PORTES = 893; // cêntimos
 const PECAS = {};
 catalogo.pecas.forEach((p) => { PECAS[p.id] = p; });
 
@@ -61,6 +62,13 @@ exports.handler = async (ev) => {
         form.set(`line_items[${i}][price_data][product_data][name]`, [p.nome, cor.nome, tam].filter(Boolean).join(' · '));
       }
       if (total < 50) return resp(400, { erro: 'O mínimo para pagar por MB WAY é 0,50 €.' });
+      // portes fixos de envio: 8,93 € em todas as encomendas
+      const n = b.linhas.length;
+      form.set(`line_items[${n}][quantity]`, '1');
+      form.set(`line_items[${n}][price_data][currency]`, 'eur');
+      form.set(`line_items[${n}][price_data][unit_amount]`, String(PORTES));
+      form.set(`line_items[${n}][price_data][product_data][name]`, 'Portes de envio');
+      total += PORTES;
 
       const base = (process.env.URL || 'https://' + (ev.headers.host || '')).replace(/\/$/, '');
       form.set('mode', 'payment');
